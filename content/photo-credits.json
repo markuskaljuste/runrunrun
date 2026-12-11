@@ -542,5 +542,16 @@
     "labelEn": "Prague running route geometry",
     "labelEt": "Praha jooksuraja geomeetria",
     "scope": "map"
+  },
+  {
+    "slug": "heraklion-western-waterfront",
+    "path": "/assets/uploads/crete-heraklion/western-waterfront.webp",
+    "sourceUrl": "https://wikimapia.org/street/18699859/Sofoklis-Venizelos-avenue",
+    "author": "Wikimapia contributor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "labelEn": "Sofoklis Venizelos Avenue waterfront, Heraklion",
+    "labelEt": "Heraklioni mereäärne kõnnitee Sofokli Venizelou tänaval",
+    "scope": "story"
   }
 ]

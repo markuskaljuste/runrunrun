@@ -1,0 +1,55 @@
+{
+  "slug": "crete-heraklion",
+  "status": "published",
+  "date": "2026-12-11",
+  "countries": [
+    "greece"
+  ],
+  "placeNames": [
+    "Crete",
+    "Heraklion"
+  ],
+  "image": "/assets/uploads/crete-heraklion/koules-fortress.webp",
+  "coverFit": "contain",
+  "routeMap": {
+    "enabled": true,
+    "googleMyMapsUrl": "https://www.google.com/maps/d/viewer?mid=1DJ4qClTYtXBd4-iFfpKhYHU5e9kb-I8",
+    "mapId": "crete-heraklion",
+    "downloadsEnabled": true
+  },
+  "ratings": {
+    "enabled": true,
+    "safety": {
+      "score": 7,
+      "en": "The long stretch beyond Koules felt close to 10/10 for running, but the old town and other waterfront sections were trickier to negotiate."
+    },
+    "scenery": {
+      "score": 5,
+      "en": "Sea views and the fortress were pleasant, but the overall route was fairly ordinary rather than a standout scenic run."
+    },
+    "surface": {
+      "score": 7,
+      "en": "The firm, mostly flat breakwater was good for steady running, while the narrower paths and streets elsewhere made the route less consistent."
+    },
+    "experience": {
+      "score": 5,
+      "en": "I really liked the long stretch beyond the fortress, but the rest of the route was less comfortable, especially as the heat and crowds built up."
+    }
+  },
+  "en": {
+    "title": "Crete: Heraklion",
+    "excerpt": "A two-kilometre stretch beyond Koules fortress was the highlight; May heat, narrow waterfront paths and a busy old town made the rest more awkward.",
+    "practicalSummary": {
+      "goodFor": "Steady running on the harbour breakwater; early-morning hill efforts in the old town.",
+      "terrain": "About 2 km one way beyond Koules, or 4 km out and back. My full 11.7 km run also follows the coast west and goes through town.",
+      "keepInMind": "Run early: on my May visit, the sheltered breakwater got very hot and the narrower streets soon filled with tourists."
+    },
+    "body": "I visited Heraklion in May and found two very different running experiences in the same city. Beyond the harbour fortress, I could settle into a rhythm on a long stretch beside the sea. In the old town and on parts of the waterfront, it was much harder to keep that rhythm going.\n\n## Beyond Koules\n\nThe best section for me starts beside [Koules fortress](https://www.hh.gr/en/destinations/koules-fortress/), also known as Rocca a Mare, and continues along the harbour breakwater. My GPX puts the stretch beyond the fortress at roughly 2 km one way, so going to the end and back gives you about 4 km.\n\nIt is a firm, mostly flat path, with the sea beside you and far fewer interruptions than in town. This was the part where running felt straightforward. Later in the day, there were plenty of other runners too, which gave it a really nice running atmosphere.\n\n![The harbour breakwater beyond Koules, with a beacon and a long paved path beside the sea](/assets/uploads/crete-heraklion/harbour-breakwater.webp \"Roughly 2 km each way beyond the fortress: the easiest part of my Heraklion run.\")\n\nThere is one catch: the high wall beside the path also shelters it from the wind. On a warm day, that can make it feel very hot. The wall is excellent at keeping the breeze away; by the time I was overheating, I was less convinced this was a benefit.\n\n## Outside the breakwater\n\nMy full run was about 11.7 km. Alongside the breakwater out-and-back, it included a stretch west along the waterfront and a return through the city.\n\nRunning elsewhere along the water was possible, but it was less comfortable. Some of the paths were narrow, and once the tourists arrived there was much less room to keep moving at a steady pace. The sea being nearby did not automatically make every section an easy seafront run.\n\n![A paved waterfront path beside the road and low seawall on Sofokli Venizelou Avenue in Heraklion](/assets/uploads/crete-heraklion/western-waterfront.webp \"Sofoklis Venizelos Avenue, west of the harbour. Illustrative photo: Wikimapia contributor via [Wikimapia.org](https://wikimapia.org/street/18699859/Sofoklis-Venizelos-avenue) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Converted to WebP.\")\n\n## The old town, before everyone else\n\nThe old town would not be my first choice for a relaxed run once it gets busy. There are too many people and too many interruptions. Early in the morning, though, it is a different proposition: fewer people, more space and some uphill streets if you want to work your legs.\n\nFor steady running, I would head towards the harbour. For a few early hill efforts, the old town can still do the job.\n\n## May mornings worked best\n\nDuring my May visit, the mornings were manageable, but running became much harder as the day warmed up. Add the crowds on the narrower sections, and getting out early made a big difference.\n\nI enjoyed the long stretch beyond Koules, but that did not make the whole route equally enjoyable. If I went back, I would prioritise that section and get the run done before the heat and sightseeing crowds took over.\n\nKnow a better waterfront route, a quiet way through town or a local running group? Leave a comment below or message me on [Instagram](https://www.instagram.com/markuskaljuste/).",
+    "editorialNote": "## Running with company\n\nThree local options to check for a future visit. Confirm the next run, meeting point and arrangements for visitors directly with the organisers.\n\n### [HERUN / Heraklion Runners](https://www.instagram.com/heraklionrunners/)\n\nA social running community with easy group runs and coffee afterwards. Meeting places are announced for each outing.\n\n### [Iraklio Run Club](https://www.instagram.com/irakliorunclub/)\n\nSocial 5 km runs around Heraklion, with Georgiadis Park listed as a meeting point. Check the latest post for the current time and start location.\n\n### [Heraklion Health Runners Club](https://linktr.ee/myrunteam)\n\nA local club with coached training led by Dimitris Manelakis. Contact the club to ask which session would suit a visiting runner.",
+    "imageAlt": "A collage of Koules fortress in Heraklion, its Rocca a Mare sign and the paved path beside the fortress",
+    "imageCaption": "Koules, or Rocca a Mare, at the entrance to Heraklion’s harbour.",
+    "seoTitle": "Running in Heraklion, Crete: Koules & seafront | Runograph",
+    "seoDescription": "Running in Heraklion, Crete: a 2 km breakwater beyond Koules, an 11.7 km route map and GPX, with May heat, crowds and local running groups.",
+    "socialImage": "/assets/uploads/crete-heraklion/koules-fortress.webp"
+  }
+}
