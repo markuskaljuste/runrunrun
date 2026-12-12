@@ -260,6 +260,10 @@
                   {
                     "value": "parnu",
                     "label": "Pärnu: bridges and Paikuse loop"
+                  },
+                  {
+                    "value": "crete-chania",
+                    "label": "Crete: Chania airport and Akrotiri"
                   }
                 ]
               },

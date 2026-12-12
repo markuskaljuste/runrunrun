@@ -1,0 +1,56 @@
+{
+  "slug": "crete-chania",
+  "status": "published",
+  "date": "2026-12-12",
+  "countries": [
+    "greece"
+  ],
+  "placeNames": [
+    "Crete",
+    "Chania",
+    "Akrotiri",
+    "Pazinos"
+  ],
+  "image": "/assets/uploads/crete-chania/akrotiri-bay-view.webp",
+  "coverFit": "cover",
+  "routeMap": {
+    "enabled": true,
+    "googleMyMapsUrl": "https://www.google.com/maps/d/viewer?mid=18SbF-CVJCmelIiofdX43bs6JzTLLCys",
+    "mapId": "crete-chania",
+    "downloadsEnabled": true
+  },
+  "ratings": {
+    "enabled": true,
+    "safety": {
+      "score": 4,
+      "en": "Dogs chased me repeatedly in this area. Traffic was fairly light on my run, but much of the route follows ordinary roads."
+    },
+    "scenery": {
+      "score": 6,
+      "en": "Pleasant sea views, quiet countryside and remote-feeling climbs."
+    },
+    "surface": {
+      "score": 6,
+      "en": "Generally good paved roads, with a gravel section and some rougher footing along the way."
+    },
+    "experience": {
+      "score": 6,
+      "en": "A varied long run with hills and coast, but dogs, heat and limited places to get water made it less relaxing."
+    }
+  },
+  "en": {
+    "title": "Crete: around Chania airport",
+    "excerpt": "A long Akrotiri loop with remote-feeling climbs, gravel and coast, plus fighter jets overhead and a few unwelcome dog encounters.",
+    "practicalSummary": {
+      "goodFor": "Long morning runs with hills, quieter rural stretches and a visit to the coast.",
+      "terrain": "Mostly paved roads with a gravel section and plenty of ups and downs. My Akrotiri loop is about 25 km.",
+      "keepInMind": "Dogs chased me several times. Start early, carry water and stay alert to traffic on the roadside sections."
+    },
+    "body": "I ran this long loop in late May, starting in the Pazinos area on the Akrotiri peninsula, outside Chania city. The route makes a broad circuit around Chania airport, with rural roads, hill climbs, a gravel section and a visit to the coast.\n\nIt was an interesting way to explore the area, though it came with a few things I would want to know before heading out again. The main one had four legs.\n\n## A long loop beyond Chania\n\nMy run was about 25 km. Some sections felt surprisingly remote, with quiet roads climbing through the countryside and views opening up towards the sea. Then the route dropped down towards the coast before heading inland again.\n\n![A curving paved road on a dry hillside above the sea on Akrotiri](/assets/uploads/crete-chania/hillside-road.webp \"Quiet hillside roads were part of the appeal. AI-enhanced video still.\")\n\nThere was enough variety to make it an enjoyable long outing: climbs, open stretches, sea views and a change of surface.\n\n## Roads, gravel and a little traffic\n\nMost of the running was along ordinary roads. The surfaces were generally good, with a gravel section adding a different feel on the more remote part of the route.\n\n![A wide gravel track climbing beside trees on an Akrotiri hillside](/assets/uploads/crete-chania/gravel-climb.webp \"The gravel sections made parts of the loop feel more remote. AI-enhanced video still.\")\n\nI did not encounter especially heavy traffic, and I had no close calls with vehicles on this run. Still, I was running beside the road, so I had to keep watching what was coming. A quiet road is comfortable only while you are paying attention to it.\n\n## The dogs were the difficult part\n\nDogs chased me two or three times during this run. It was not a one-off either: on other days running in the same area, I had similar encounters.\n\nThey generally stopped once I was beyond what seemed to be their territory, but being chased was unpleasant and made it much harder to relax into the run.\n\nThe scenery and quieter roads were enjoyable. The repeated dog encounters are something I would take seriously when deciding whether to repeat this particular loop.\n\n## Fighter jets overhead\n\nI had never seen so many fighter jets taking off, landing and flying overhead. Watching them during the run was really interesting and added something unexpected to the route.\n\nThere is a military presence here: the [U.S. Navy’s official description of Souda Bay](https://cnreurafcent.cnic.navy.mil/Installations/NSA-Souda-Bay/About/) explains that Chania’s civilian airport shares its airfield with the Hellenic Air Force’s 115th Combat Wing and U.S. Naval Support Activity Souda Bay.\n\nThe jets were loud, which is something I would keep in mind when choosing accommodation nearby. I enjoyed watching them on the run, but I could imagine the noise becoming tiring during a longer stay, especially if you are looking for a quiet, peaceful holiday.\n\n## Start early and bring water\n\nI was there in late May and went running in the morning, because the daytime heat was already quite strong. On a route this long, that made an early start worthwhile.\n\nIn the built-up area where I started, there were petrol stations and small shops. Once I left it behind, there were very few places along my route where I could get a drink. I would carry water and sort out supplies before heading into the quieter sections.\n\nThe coastal part also provided one of the stranger signs I have come across on a run.\n\n![A handwritten sign advertising a topless boat trip for free, with a smiling face](/assets/uploads/crete-chania/boat-trip-sign.webp \"A coastal detour came with an unexpected offer. I kept running.\")\n\n## Would I run it again?\n\nThe hills, gravel and coastal stretches made it an interesting long run, and there was much more to it than simply circling an airport.\n\nThe dogs were the biggest downside. Add the heat, limited places to get water and some roadside running, and this is a route I would approach with a little more planning next time.\n\nFor a different run on Crete, my [Heraklion story](/journal/crete-heraklion/) covers the harbour breakwater beyond Koules and the trickier streets around it.",
+    "imageAlt": "A downhill road on Akrotiri overlooking Souda Bay, olive groves and mountains",
+    "imageCaption": "A view towards the bay from Akrotiri, outside Chania city. AI-enhanced video still.",
+    "seoTitle": "Running near Chania: 25 km Akrotiri route & GPX | Runograph",
+    "seoDescription": "A 25 km run around Chania airport on Crete’s Akrotiri peninsula: hills, gravel and coast, with a route map, GPX and notes on dogs, heat and water.",
+    "socialImage": "/assets/uploads/crete-chania/akrotiri-bay-view.webp"
+  }
+}
