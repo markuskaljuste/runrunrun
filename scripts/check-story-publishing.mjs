@@ -44,7 +44,7 @@ for(const lang of storyLanguages){const group=fields.find(f=>f.name===lang);asse
 
 const data=readContent(),base=(process.env.BASE_PATH??'').replace(/\/$/,'');
 // Delivery attributes may change without editing the author's saved body.
-const withoutImageDelivery=html=>html.replace(/<picture class="responsive-picture">|<source\b[^>]*>|<\/picture>/g,'').replace(/<img\b[^>]*>/g,tag=>tag.replace(/\s(?:srcset|sizes|data-gallery-src|decoding|width|height)="[^"]*"/g,''));
+const withoutImageDelivery=html=>html.replace(/<picture class="responsive-picture">|<source\b[^>]*>|<\/picture>/g,'').replace(/<img\b[^>]*>/g,tag=>tag.replace(/ class="story-photo-portrait"/g,'').replace(/\s(?:srcset|sizes|data-gallery-src|decoding|width|height)="[^"]*"/g,''));
 for(const record of data.posts.filter(p=>p.status==='published'))for(const lang of publishedStoryLanguages(record)){
  const page=readFileSync(resolve(root,'dist',lang==='en'?'':lang,'journal',record.slug,'index.html'),'utf8');
  if(storyHasTranslation(record,lang))assert(withoutImageDelivery(page).includes(withoutImageDelivery(markdown(translationFields(record,lang).body,base))),'A story must render its own saved body.');

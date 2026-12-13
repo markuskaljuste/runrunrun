@@ -145,3 +145,11 @@
 .editorial-note{margin:30px 0;padding:24px 28px;background:#eff2e7;border:1px solid #cdd5c0;border-left:3px solid #81966b}.prose .editorial-note-label{margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}.prose .editorial-note h3{font-size:21px;margin:24px 0 10px}.prose .editorial-note p{font-size:15px;line-height:1.85}.prose .editorial-note>:last-child{margin-bottom:0}@media(max-width:580px){.editorial-note{padding:20px}.prose .editorial-note h3{font-size:20px}}
 
 .responsive-picture{display:contents}
+
+/* Story metadata shares one row; long place lists wrap without overflowing. */
+.story-meta{display:flex;align-items:center;flex-wrap:wrap;column-gap:20px;row-gap:14px;margin-top:26px}.story-meta-group{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%}.story-meta-group+.story-meta-group:before{content:"";align-self:center;width:1px;height:24px;background:var(--line);flex-shrink:0}.story-meta .story-places,.story-meta .story-languages,.story-meta .guest-byline{margin:0}.story-meta .story-places{padding:0;flex-wrap:wrap}.story-meta .guest-byline{font-size:13px;gap:10px}.story-meta .guest-byline img{width:36px;height:36px}.story-meta-author{flex-wrap:wrap}.story-meta .guest-story-label{font-size:11px;color:var(--ink);background:#e9edde;padding:5px 8px;border-radius:3px}
+/* Photos follow the cover width while text retains its readable measure. */
+.article-layout.story-layout{display:block;padding-inline:0}.story-layout>.prose{width:100%;max-width:none}.story-layout>.prose>:not(.story-media):not(.shared-story-media){width:89%;max-width:680px;margin-inline:auto}.story-layout>.prose>.story-media,.story-layout>.prose>.shared-story-media{width:89%;max-width:none;margin-inline:auto}.story-layout>.prose .story-media img{max-height:none}.story-layout>.prose .story-media figcaption{max-width:100%}
+@media(max-width:720px){.story-meta{column-gap:14px;row-gap:12px}.story-meta-group+.story-meta-group:before{display:none}.story-layout>.prose>:not(.story-media):not(.shared-story-media){width:88%}.story-layout>.prose>.story-media,.story-layout>.prose>.shared-story-media{width:100%}.story-layout>.prose .story-media figcaption{padding-inline:6%}}
+
+.story-layout>.prose .story-media img.story-photo-portrait{width:auto;max-width:100%;max-height:85vh;margin-inline:auto}

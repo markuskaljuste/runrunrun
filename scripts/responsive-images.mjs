@@ -36,14 +36,18 @@ export async function prepareResponsiveImages(root,dist,priorityImages=new Set()
 }
 
 export function responsiveImages(html,manifest,base=''){
- return html.replace(/<img\b[^>]*>/gi,tag=>{
+ const bodyStart=html.indexOf('class="article-layout section story-layout"'),bodyEnd=bodyStart<0?-1:html.indexOf('</article>',bodyStart);
+ return html.replace(/<img\b[^>]*>/gi,(tag,offset)=>{
   if(/\bsrcset\s*=/.test(tag))return tag;
   const src=tag.match(/\bsrc="([^"]+)"/)?.[1];if(!src)return tag;
   const path=base&&src.startsWith(base+'/')?src.slice(base.length):src;
   const entry=manifest.get(path);if(!entry)return tag;
   const explicitWidth=Number(tag.match(/\bwidth="(\d+)"/)?.[1]);
   const hero=/\bclass="[^"]*\bhero-image\b/.test(tag);
-  const sizes=hero?'(max-width: 720px) 1200px, 100vw':explicitWidth&&explicitWidth<=160?`${explicitWidth}px`:explicitWidth===1600?'(max-width: 720px) 100vw, 89vw':explicitWidth>=900?'(max-width: 720px) 88vw, (max-width: 1000px) 44vw, 30vw':'(max-width: 772px) 88vw, 680px';
+  const wideBody=bodyStart>=0&&offset>bodyStart&&offset<bodyEnd;
+  const portrait=wideBody&&!explicitWidth&&entry.height>entry.width;
+  const sizes=hero?'(max-width: 720px) 1200px, 100vw':explicitWidth&&explicitWidth<=160?`${explicitWidth}px`:portrait?`(max-width: 720px) 100vw, ${(85*entry.width/entry.height).toFixed(2)}vh`:explicitWidth===1600||wideBody?'(max-width: 720px) 100vw, 89vw':explicitWidth>=900?'(max-width: 720px) 88vw, (max-width: 1000px) 44vw, 30vw':'(max-width: 772px) 88vw, 680px';
+  if(portrait)tag=tag.includes('class="')?tag.replace('class="','class="story-photo-portrait '):tag.replace('<img','<img class="story-photo-portrait"');
   let attrs=` srcset="${entry.variants.map(v=>`${base}${v.url} ${v.width}w`).join(', ')}" sizes="${sizes}" data-gallery-src="${base}${entry.variants.at(-1).url}" decoding="async"`;
   if(!/\bwidth=/.test(tag)&&!/\bheight=/.test(tag))attrs+=` width="${entry.width}" height="${entry.height}"`;
   const img=tag.replace(/\s*\/?>(?=$)/,tag.endsWith('/>')?attrs+' />':attrs+'>');

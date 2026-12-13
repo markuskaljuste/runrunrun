@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {resolve} from 'node:path';
 import sharp from 'sharp';
-import {root} from './core.mjs';
+import {root,readContent} from './core.mjs';
 import {responsiveImages} from './responsive-images.mjs';
 const dist=resolve(root,'dist'),base=(process.env.BASE_PATH??'').replace(/\/$/,'');
 const checked=new Set();let count=0;
@@ -45,4 +45,25 @@ const original='/assets/uploads/runograph-homepage-v2.jpg';assert(readFileSync(r
 assert.equal(responsiveImages('<img src="https://example.org/photo.jpg">',new Map()),'<img src="https://example.org/photo.jpg">');
 const sample=new Map([['/assets/a.jpg',{width:800,height:400,variants:[{width:800,url:'/assets/optimized/a.webp'}]}]]);
 assert(responsiveImages('<img src="/preview/assets/a.jpg">',sample,'/preview').includes('/preview/assets/optimized/a.webp 800w'));
+let storyPhotos=0;
+for(const post of readContent().posts.filter(p=>p.status==='published')){
+ const html=readFileSync(resolve(dist,'journal',post.slug,'index.html'),'utf8');
+ const heading=html.match(/<header class="article-heading section">([\s\S]+?)<\/header>/)[1];
+ const places=heading.indexOf('story-meta-places'),languages=heading.indexOf('story-meta-languages'),author=heading.indexOf('story-meta-author');
+ assert(places>=0&&places<languages&&languages<author,`Metadata order on ${post.slug}`);
+ assert.equal((heading.match(/class="guest-byline"/g)||[]).length,1);
+ if(heading.includes('class="story-summary"'))assert(heading.indexOf('class="story-summary"')>author);
+ const start=html.indexOf('class="article-layout section story-layout"');
+ const body=html.slice(start,html.indexOf('</article>',start));
+ for(const [figure] of body.matchAll(/<figure class="story-media">[\s\S]+?<\/figure>/g)){
+  const img=figure.match(/<img\b[^>]*>/)?.[0];if(!img||!img.includes(`src="${base}/assets/`))continue;
+  assert(img.includes('loading="lazy"'),'Below-fold photos should not compete with the cover.');
+  if(/\bsrc="[^"]+\.svg"/.test(img))continue; // Route profiles are already resolution-independent.
+  assert(figure.includes('type="image/avif"'),'Wide story photographs need efficient image delivery.');
+  assert(img.includes('89vw')||img.includes('vh"'),'Image selection must reflect the wide layout or portrait height limit.');
+  storyPhotos++;
+ }
+}
+assert(storyPhotos>=50);
+console.log(`Passed story layout: ordered metadata on all published stories and ${storyPhotos} wide, lazy photos with AVIF/WebP selection.`);
 console.log(`Passed responsive images: ${count} placements, ${checked.size} WebP and ${avifChecked.size} AVIF variants; early Latest loading, priority story covers, deferred maps, original preservation and preview paths.`);
