@@ -59,6 +59,13 @@
     "seoTitle": "Fuengirola: along the coast | Runograph",
     "seoDescription": "Maarja’s 15 km coastal run from near Cabopino to Fuengirola: flat promenades, sunrise views, a route map, GPX download and local running groups.",
     "socialImage": "/assets/uploads/fuengirola/coastal-sunrise.jpg",
-    "editorialNote": "Runograph found these groups for a future visit. Maarja has not tried them; confirm upcoming runs and visitor arrangements directly.\n\n### [La Costa Running Club](https://lacostarunningclub.com/)\n\nSocial coastal runs around Fuengirola and La Cala de Mijas, with changing meeting points. Check the club’s Instagram or WhatsApp for the next run.\n\n### [CP Mijas Atletismo](https://cpmijas.es/atletismo/)\n\nCoached athletics sessions at the Hipódromo Costa del Sol track, plus a training group in Mijas Pueblo. Contact the club about joining as a visitor.\n\n### [Mijas Hash House Harriers](https://mijash3.squarespace.com/)\n\nA social group welcoming walkers and runners for Sunday trails around Mijas. Routes and meeting points change; confirm the next outing with the organisers."
+    "editorialNote": "Runograph found these groups for a future visit. Maarja has not tried them; confirm upcoming runs and visitor arrangements directly.\n\n### [La Costa Running Club](https://lacostarunningclub.com/)\n\nSocial coastal runs around Fuengirola and La Cala de Mijas, with changing meeting points. Check the club’s Instagram or WhatsApp for the next run.\n\n### [CP Mijas Atletismo](https://cpmijas.es/atletismo/)\n\nCoached athletics sessions at the Hipódromo Costa del Sol track, plus a training group in Mijas Pueblo. Contact the club about joining as a visitor.\n\n### [Mijas Hash House Harriers](https://mijash3.squarespace.com/)\n\nA social group welcoming walkers and runners for Sunday trails around Mijas. Routes and meeting points change; confirm the next outing with the organisers.",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Coastal run to Fuengirola",
+        "description": "From near Cabopino to Fuengirola along promenades, boardwalks and coastal paths. Plan your return after this one-way run."
+      }
+    ]
   }
 }

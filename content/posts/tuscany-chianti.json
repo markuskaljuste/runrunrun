@@ -56,6 +56,13 @@
     "imageCaption": "The Chianti roads and views that made even a very difficult run memorable.",
     "seoTitle": "Tuscany | Runograph",
     "seoDescription": "A personal 33.5 km Tuscany run around Albola, La Villa, Coltibuono and Cavriglia, with about 900 m of climbing, a Google map, GPX and honest roadside notes.",
-    "socialImage": "/assets/uploads/tuscany-chianti/chianti-roads-and-views-cropped.jpg"
+    "socialImage": "/assets/uploads/tuscany-chianti/chianti-roads-and-views-cropped.jpg",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Chianti hill run",
+        "description": "A demanding long road loop with steep climbs and descents. Best suited to experienced runners, with heat and passing traffic to consider."
+      }
+    ]
   }
 }

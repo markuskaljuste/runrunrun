@@ -50,6 +50,13 @@
     "imageCaption": "Koules, or Rocca a Mare, at the entrance to Heraklion’s harbour.",
     "seoTitle": "Running in Heraklion, Crete: Koules & seafront | Runograph",
     "seoDescription": "Running in Heraklion, Crete: a 2 km breakwater beyond Koules, an 11.7 km route map and GPX, with May heat, crowds and local running groups.",
-    "socialImage": "/assets/uploads/crete-heraklion/koules-fortress.webp"
+    "socialImage": "/assets/uploads/crete-heraklion/koules-fortress.webp",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Harbour and city run",
+        "description": "The full outing combines the Koules breakwater, other waterfront sections and city streets. The stretch beyond the fortress was the easiest part to run."
+      }
+    ]
   }
 }

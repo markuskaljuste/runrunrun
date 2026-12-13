@@ -50,6 +50,13 @@
     "imageCaption": "Race day at Marató Castelló. A photo from my trip.",
     "seoTitle": "Running in Castellón de la Plana | Runograph",
     "seoDescription": "Castellón through my marathon: city streets, the harbour and sea, a well-organised race and where I would head for an everyday run.",
-    "socialImage": "/assets/uploads/castellon-marathon/race-day.jpg"
+    "socialImage": "/assets/uploads/castellon-marathon/race-day.jpg",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Castellón marathon route",
+        "description": "The marathon course through city streets and the harbour area. Road closures apply on race day; ordinary runs still involve traffic."
+      }
+    ]
   }
 }

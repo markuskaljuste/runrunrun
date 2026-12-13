@@ -53,6 +53,13 @@
     "imageCaption": "Quiet country roads and village signs from my long run around Mombaruzzo.",
     "seoTitle": "Mombaruzzo towards Cantalupo | Runograph",
     "seoDescription": "A personal 32.8 km running loop from Mombaruzzo through Bruno, Borgoratto and Gamalero, with about 350 m of climbing, a Google map, GPX and roadside notes.",
-    "socialImage": "/assets/uploads/mombaruzzo-cantalupo/mombaruzzo-country-roads.jpg"
+    "socialImage": "/assets/uploads/mombaruzzo-cantalupo/mombaruzzo-country-roads.jpg",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Mombaruzzo long run",
+        "description": "Rolling countryside roads, a flatter middle section and an uphill return. Keep some energy for the climb back to Mombaruzzo."
+      }
+    ]
   }
 }

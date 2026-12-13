@@ -44,7 +44,14 @@
       "goodFor": "Hilly long runs with sea views and a quieter setting than a big city.",
       "terrain": "Mostly asphalt beside roads, with long climbs and descents.",
       "keepInMind": "Watch for traffic and bends, and allow for the sun and sustained climbing."
-    }
+    },
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Benissa, Moraira and Fanadix run",
+        "description": "A longer outing on hilly asphalt roads with sea views. Expect sustained climbs, descents and passing traffic."
+      }
+    ]
   },
   "routeMap": {
     "enabled": true,

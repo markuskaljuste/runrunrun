@@ -54,6 +54,13 @@
     "imageCaption": "Room to run, the Colosseum and quiet streets from my mornings in Rome.",
     "seoTitle": "Rome | Runograph",
     "seoDescription": "A personal 16.4 km Rome morning run, with a Tiber route map, GPX, elevation profile, run clubs and a preference for walking the crowded historic centre.",
-    "socialImage": "/assets/uploads/rome/rome-morning-running.jpg"
+    "socialImage": "/assets/uploads/rome/rome-morning-running.jpg",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Rome morning run",
+        "description": "An early outing mixing riverside paths and city streets. Allow for crossings and cobblestones near the sights."
+      }
+    ]
   }
 }

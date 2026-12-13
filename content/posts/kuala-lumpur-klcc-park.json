@@ -50,6 +50,13 @@
     "imageCaption": "KLCC Park after dark: a different sort of view from the daytime running loop.",
     "seoTitle": "Kuala Lumpur: KLCC park | Runograph",
     "seoDescription": "Running in Kuala Lumpur’s KLCC Park: a soft 1.3 km loop by the Petronas Towers, an 8.6 km route map, GPX, photos and tips from a December visit.",
-    "socialImage": "/assets/uploads/kuala-lumpur-klcc-park/petronas-at-night.webp"
+    "socialImage": "/assets/uploads/kuala-lumpur-klcc-park/petronas-at-night.webp",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "KLCC Park training session",
+        "description": "The recorded session includes repeated park laps and a short stretch outside. The park loop itself is roughly 1.3 km."
+      }
+    ]
   }
 }

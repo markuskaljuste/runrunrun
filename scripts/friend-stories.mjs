@@ -85,6 +85,6 @@ export function renderShareStory({url, write, shell}) {
  friendForm.elements.photos.addEventListener('change', updatePhotoValidity);
  updatePhotoValidity();
  </script>`;
- write(shareStoryPath, shell('en',shareStoryPath.slice(1),'Share your running story','Stories by Friends',
+ write(shareStoryPath, shell('en',shareStoryPath.slice(1),'Share your running story','Share a running route, photos and your experience. Runograph reviews your submission and creates a Stories by Friends article credited to you.',
   `<section class="section page-heading"><div class="eyebrow">Stories by Friends</div><h1>Share your running story</h1><p class="share-story-intro">Share your running route, experience and photos. Runograph will use your input to create an article credited to you, which we’ll review before publishing.</p></section>${form}`, {noindex:true}));
 }

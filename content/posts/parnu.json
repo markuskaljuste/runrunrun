@@ -49,6 +49,18 @@
     "imageCaption": "Leafy park paths near Pärnu’s beach area are another reason running here feels easy.",
     "seoTitle": "Running in Pärnu: river routes, GPX & Pärnu Sörk | Runograph",
     "seoDescription": "Running in Pärnu: a 25 km Paikuse loop, the Kahe Silla 10 km race route, maps and GPX, beachside parks and Sunday runs with Pärnu Sörk.",
-    "socialImage": "/assets/uploads/parnu/park-path.webp"
+    "socialImage": "/assets/uploads/parnu/park-path.webp",
+    "routeChoices": [
+      {
+        "layerId": "three-bridges",
+        "title": "Kahe Silla route",
+        "description": "Riverside paths and three bridges. Kristjan from Rocca Sörk shared this GPX of the current Kahe Silla race route."
+      },
+      {
+        "layerId": "paikuse-loop",
+        "title": "Longer loop via Paikuse",
+        "description": "A longer, mostly flat outing linking Pärnu with Paikuse. Long paved paths make it suitable for a steady long run."
+      }
+    ]
   }
 }

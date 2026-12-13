@@ -39,13 +39,20 @@
     "imageAlt": "Golden sunrise behind palm trees, with runners on Tenerife’s coastal promenade",
     "imageCaption": "Sunrise on the waterfront, before the promenade gets busy.",
     "seoTitle": "Running in Tenerife: Los Cristianos to La Caleta | Runograph",
-    "seoDescription": "My southern Tenerife running experience: Los Cristianos, Las Américas, Costa Adeje and La Caleta, with a 23.2 km coastal route, elevation profile and running scores.",
+    "seoDescription": "Running on Tenerife’s south coast: Los Cristianos, Costa Adeje and La Caleta, with a route map, GPX and notes on crowds, hills and sea views.",
     "socialImage": "/assets/uploads/tenerife-south-coast/sunrise-promenade.jpg",
     "practicalSummary": {
       "goodFor": "Easy runs, intervals and hill sessions beside the sea.",
       "terrain": "Paved seafront paths, flatter stretches and optional climbs.",
       "keepInMind": "Go early to avoid crowds, and check air quality when calima is around."
-    }
+    },
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Tenerife south coast run",
+        "description": "A long seafront out-and-back through the resort areas, with promenades, flatter stretches and some climbing. Go early to avoid crowds."
+      }
+    ]
   },
   "routeMap": {
     "enabled": true,

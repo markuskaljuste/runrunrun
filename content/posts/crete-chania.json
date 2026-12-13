@@ -51,6 +51,13 @@
     "imageCaption": "A view towards the bay from Akrotiri, outside Chania city. AI-enhanced video still.",
     "seoTitle": "Running near Chania: 25 km Akrotiri route & GPX | Runograph",
     "seoDescription": "A 25 km run around Chania airport on Crete’s Akrotiri peninsula: hills, gravel and coast, with a route map, GPX and notes on dogs, heat and water.",
-    "socialImage": "/assets/uploads/crete-chania/akrotiri-bay-view.webp"
+    "socialImage": "/assets/uploads/crete-chania/akrotiri-bay-view.webp",
+    "routeChoices": [
+      {
+        "layerId": "personal",
+        "title": "Akrotiri airport loop",
+        "description": "Rural roads, hills, gravel and coast around Chania airport. Plan for dogs, heat and limited places to refill with water."
+      }
+    ]
   }
 }

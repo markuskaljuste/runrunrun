@@ -45,7 +45,19 @@
       "goodFor": "Hill training and early morning runs with mountain and ocean views.",
       "terrain": "Asphalt roads with a mix of steep and gentler climbs and descents.",
       "keepInMind": "Expect passing cars, bends and exposed edges; the longer climbs are demanding for beginners."
-    }
+    },
+    "routeChoices": [
+      {
+        "layerId": "el-rio-san-isidro",
+        "title": "El Río towards San Isidro",
+        "description": "The longer road out-and-back between El Río and San Isidro, with plenty of climbing. Watch for cars and bends."
+      },
+      {
+        "layerId": "el-rio-arico",
+        "title": "El Río to Arico",
+        "description": "A shorter road outing towards Arico with an uphill detour. A useful option for hill training, with traffic and exposed edges to keep in mind."
+      }
+    ]
   },
   "routeMap": {
     "enabled": true,

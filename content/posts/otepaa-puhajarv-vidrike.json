@@ -51,6 +51,18 @@
     "imageCaption": "Rännak ja Rüübe: rolling countryside, open paths and a little encouragement along the way.",
     "seoTitle": "Running in Otepää: Pühajärv and Vidrike | Runograph",
     "seoDescription": "A personal 10.6 km Pühajärv lake run and 18.8 km Vidrike hike, with Google Maps, GPX routes, hill profiles and practical notes for running around Otepää.",
-    "socialImage": "/assets/uploads/otepaa-puhajarv-vidrike/rannak-ja-ruube-collage.webp"
+    "socialImage": "/assets/uploads/otepaa-puhajarv-vidrike/rannak-ja-ruube-collage.webp",
+    "routeChoices": [
+      {
+        "layerId": "puhajarve-lake-run",
+        "title": "Pühajärve lake loop",
+        "description": "A lake loop over mixed terrain, with forest paths and frequent short climbs and descents."
+      },
+      {
+        "layerId": "vidrike-rannak-ja-ruube",
+        "title": "Vidrike hike / running option",
+        "description": "The longer Rännak ja Rüübe route through rolling terrain. I completed this one as a hike; runners can use the mapped route to plan a longer outing."
+      }
+    ]
   }
 }
