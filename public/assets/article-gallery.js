@@ -7,7 +7,7 @@
  document.body.append(dialog);
  const image=dialog.querySelector('.gallery-image'),caption=dialog.querySelector('.gallery-caption'),count=dialog.querySelector('.gallery-count'),previous=dialog.querySelector('.gallery-prev'),next=dialog.querySelector('.gallery-next');
  let index=0,opener=null,oldOverflow='';
- function show(i){index=(i+photos.length)%photos.length;const photo=photos[index];image.src=photo.currentSrc||photo.src;image.alt=photo.alt;caption.textContent=photo.closest('figure')?.querySelector('figcaption')?.textContent||photo.alt||'';count.textContent=`${index+1} / ${photos.length}`;previous.hidden=next.hidden=photos.length<2;}
+ function show(i){index=(i+photos.length)%photos.length;const photo=photos[index];image.src=photo.dataset.gallerySrc||photo.currentSrc||photo.src;image.alt=photo.alt;caption.textContent=photo.closest('figure')?.querySelector('figcaption')?.textContent||photo.alt||'';count.textContent=`${index+1} / ${photos.length}`;previous.hidden=next.hidden=photos.length<2;}
  function open(i){opener=photos[i];show(i);oldOverflow=document.documentElement.style.overflow;dialog.showModal();document.documentElement.style.overflow='hidden';}
  photos.forEach((photo,i)=>{photo.dataset.galleryPhoto='';photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-haspopup','dialog');photo.setAttribute('aria-label',photo.alt?`Enlarge photo: ${photo.alt}`:'Enlarge photo');photo.addEventListener('click',()=>open(i));photo.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(i);}});});
  previous.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));dialog.querySelector('.gallery-close').addEventListener('click',()=>dialog.close());

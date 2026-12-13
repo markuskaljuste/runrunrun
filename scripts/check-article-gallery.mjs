@@ -12,10 +12,11 @@ const dialog=Object.assign(element(),{querySelector:s=>controls[s.slice(1)],show
 const document={documentElement:{style:{overflow:'auto'}},querySelectorAll:selector=>{assert(!selector.includes('.prose img'));return photos;},createElement:()=>dialog,body:{append(){}}};
 vm.runInNewContext(readFileSync(resolve(root,'public/assets/article-gallery.js'),'utf8'),{document,HTMLDialogElement:class{}});
 assert(!photos[2].events.click,'Linked images keep their existing destination.');
+photos[1].dataset.gallerySrc='/second-large.webp';
 photos[0].events.click();assert(dialog.open);assert.equal(controls['gallery-image'].src,'/first.jpg');assert.equal(document.documentElement.style.overflow,'hidden');
-controls['gallery-next'].events.click();assert.equal(controls['gallery-image'].src,'/second.jpg');assert.equal(controls['gallery-caption'].textContent,'Second caption');
+controls['gallery-next'].events.click();assert.equal(controls['gallery-image'].src,'/second-large.webp');assert.equal(controls['gallery-caption'].textContent,'Second caption');
 controls['gallery-next'].events.click();assert.equal(controls['gallery-image'].src,'/first.jpg');
-dialog.events.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(controls['gallery-image'].src,'/second.jpg');
+dialog.events.keydown({key:'ArrowLeft',preventDefault(){}});assert.equal(controls['gallery-image'].src,'/second-large.webp');
 dialog.events.click({target:dialog});assert(!dialog.open);assert(photos[0].focused);assert.equal(document.documentElement.style.overflow,'auto');
 photos[1].events.keydown({key:'Enter',preventDefault(){}});assert(dialog.open);controls['gallery-close'].events.click();assert(!dialog.open);assert(photos[1].focused);
 assert.equal(renderEditorialNote(''),'');assert(!renderEditorialNote('<script>alert(1)</script>').includes('<script>'));

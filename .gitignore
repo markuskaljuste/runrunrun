@@ -5,3 +5,6 @@ node_modules/
 work/
 dist/
 .openai/
+.image-cache/
+.tmp-speed/
+dist-speed/
