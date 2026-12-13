@@ -10,7 +10,7 @@ export function renderStoryMap(post,url){
  if(google){
   const id=post.routeMap.mapId,sourceFile=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??'')?resolve(root,'public/assets/maps',id+'.json'):null;
   const layers=sourceFile&&existsSync(sourceFile)?validateMapData(JSON.parse(readFileSync(sourceFile,'utf8'))).layers:[];
-  return `<section id="route-map" class="story-map story-map-google" data-google-story-map><h2>Explore the map</h2><iframe class="google-map-frame" title="${esc(post.en?.title??'Running routes')} on Google Maps" src="${esc(google.embedUrl)}" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${googleLegend(layers,post,url)}<p class="map-source"><a href="${esc(google.viewerUrl)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p></section>`;
+  return `<section id="route-map" class="story-map story-map-google" data-google-story-map><h2>Explore the map</h2><iframe class="google-map-frame" title="${esc(post.en?.title??'Running routes')} on Google Maps" src="${esc(google.embedUrl)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>${googleLegend(layers,post,url)}<p class="map-source"><a href="${esc(google.viewerUrl)}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p></section>`;
  }
  const id=post.routeMap.mapId;
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??''))throw new Error('Choose a prepared map.');

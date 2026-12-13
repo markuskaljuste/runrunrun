@@ -1,6 +1,6 @@
 (()=>{
  if(typeof HTMLDialogElement==='undefined')return;
- const photos=[...document.querySelectorAll('article .article-image>img, article .prose .story-media img, article .shared-story-media img')].filter(img=>!img.closest('a'));
+ const photos=[...document.querySelectorAll('article .article-image>img, article .article-image>picture>img, article .prose .story-media img, article .shared-story-media img')].filter(img=>!img.closest('a'));
  if(!photos.length)return;
  const dialog=document.createElement('dialog');dialog.className='article-gallery';dialog.setAttribute('aria-label','Article photos');
  dialog.innerHTML='<div class="gallery-toolbar"><span class="gallery-count" aria-live="polite"></span><button type="button" class="gallery-close" aria-label="Close photo">×</button></div><div class="gallery-stage"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><img class="gallery-image" alt=""><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><p class="gallery-caption"></p>';

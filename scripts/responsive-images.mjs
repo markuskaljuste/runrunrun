@@ -7,7 +7,7 @@ import sharp from 'sharp';
 // hash prevents stale derivatives after a CMS photo replacement.
 const widths=[160,480,800,1280,1920,2560];
 const version='webp-82-v1';
-export async function prepareResponsiveImages(root,dist){
+export async function prepareResponsiveImages(root,dist,priorityImages=new Set()){
  const assets=resolve(root,'public/assets'),cache=resolve(root,'.image-cache');
  const output=resolve(dist,'assets/optimized');mkdirSync(cache,{recursive:true});mkdirSync(output,{recursive:true});
  const files=[];
@@ -18,12 +18,18 @@ export async function prepareResponsiveImages(root,dist){
   const meta=await sharp(source).metadata();if((meta.pages||1)>1)continue;
   const rotated=[5,6,7,8].includes(meta.orientation),width=rotated?meta.height:meta.width,height=rotated?meta.width:meta.height;
   const sizes=[...new Set([...widths.filter(w=>w<width),Math.min(width,2560)])];
-  const variants=[];
+  const variants=[],avifVariants=[];
+  const publicPath='/assets/'+relative(assets,path).split('\\').join('/');
   for(const w of sizes){const name=`${hash}-${w}.webp`,cached=resolve(cache,name);
    if(!existsSync(cached))await sharp(source).rotate().resize({width:w,withoutEnlargement:true}).webp({quality:82,effort:4}).toFile(cached);
    copyFileSync(cached,resolve(output,name));variants.push({width:w,url:'/assets/optimized/'+name});
+   if(priorityImages.has(publicPath)){
+    const avifName=`avif55-v1-${hash}-${w}.avif`,avifCache=resolve(cache,avifName);
+    if(!existsSync(avifCache))await sharp(source).rotate().resize({width:w,withoutEnlargement:true}).avif({quality:55,effort:4}).toFile(avifCache);
+    copyFileSync(avifCache,resolve(output,avifName));avifVariants.push({width:w,url:'/assets/optimized/'+avifName});
+   }
   }
-  manifest.set('/assets/'+relative(assets,path).split('\\').join('/'),{width,height,variants});
+  manifest.set(publicPath,{width,height,variants,avifVariants});
  }}
  await Promise.all(Array.from({length:3},worker));
  console.log(`Prepared responsive images: ${manifest.size} originals preserved.`);return manifest;
@@ -40,6 +46,7 @@ export function responsiveImages(html,manifest,base=''){
   const sizes=hero?'(max-width: 720px) 1200px, 100vw':explicitWidth&&explicitWidth<=160?`${explicitWidth}px`:explicitWidth===1600?'(max-width: 720px) 100vw, 89vw':explicitWidth>=900?'(max-width: 720px) 88vw, (max-width: 1000px) 44vw, 30vw':'(max-width: 772px) 88vw, 680px';
   let attrs=` srcset="${entry.variants.map(v=>`${base}${v.url} ${v.width}w`).join(', ')}" sizes="${sizes}" data-gallery-src="${base}${entry.variants.at(-1).url}" decoding="async"`;
   if(!/\bwidth=/.test(tag)&&!/\bheight=/.test(tag))attrs+=` width="${entry.width}" height="${entry.height}"`;
-  return tag.replace(/\s*\/?>(?=$)/,tag.endsWith('/>')?attrs+' />':attrs+'>');
+  const img=tag.replace(/\s*\/?>(?=$)/,tag.endsWith('/>')?attrs+' />':attrs+'>');
+  return entry.avifVariants?.length?`<picture class="responsive-picture"><source type="image/avif" srcset="${entry.avifVariants.map(v=>`${base}${v.url} ${v.width}w`).join(', ')}" sizes="${sizes}">${img}</picture>`:img;
  });
 }
