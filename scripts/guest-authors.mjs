@@ -2,6 +2,7 @@ import {esc,safeUrl} from './core.mjs';
 import {readFileSync} from 'node:fs';
 import {root} from './core.mjs';
 import {resolve} from 'node:path';
+import {languagePath} from '../public/assets/paths.js';
 export const isFriend=post=>post?.guestAuthor?.enabled===true;
 export function friendBadge(post){return isFriend(post)?'<span class="friend-story-badge">Stories by Friends</span>':'';}
 export function ownerAuthor(data){
@@ -24,8 +25,10 @@ export function authorFooter(a,url){
  const name=a.profilePage?`<a class="story-author-name" href="${esc(url(a.profilePage))}" rel="author">${esc(a.name)}</a>`:`<span class="story-author-name">${esc(a.name)}</span>`;
  return `<aside class="story-author guest-author" aria-label="Story author">${photo}<nav class="social-links" aria-label="${esc(a.name)} profiles">${links}</nav>${name}</aside>`;
 }
-export function guestStructuredData(post,data){
- if(!isFriend(post))return '';const a=post.guestAuthor,origin=data.engagement.publicOrigin;
- const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:post.en.title,description:post.en.excerpt,image:origin+post.image,datePublished:post.publishedAt||post.date,mainEntityOfPage:origin+'/journal/'+post.slug+'/',author:{'@type':'Person',name:a.name,image:origin+a.image,...(a.website||a.instagram?{url:a.website||a.instagram}:{}),sameAs:[a.instagram,a.strava,a.website].filter(Boolean)},publisher:{'@type':'Organization',name:'Runograph',url:origin}};
+export function guestStructuredData(post,data,{lang='en',fields=post.en,base=''}={}){
+ const a=isFriend(post)?post.guestAuthor:ownerAuthor(data),origin=data.engagement.publicOrigin;
+ const absolute=value=>/^https:\/\//.test(value)?safeUrl(value):origin+base+value;
+ const authorUrl=a.profilePage?absolute(a.profilePage):a.website||a.instagram;
+ const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:fields.title,description:fields.excerpt,image:absolute(post.image),datePublished:post.publishedAt||post.date,inLanguage:lang,mainEntityOfPage:origin+base+languagePath(lang,'journal/'+post.slug+'/'),author:{'@type':'Person',name:a.name,image:absolute(a.image),...(authorUrl?{url:authorUrl}:{}),sameAs:[a.instagram,a.strava,a.website].filter(Boolean)},publisher:{'@type':'Organization',name:data.site.brand,url:origin}};
  return `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
 }

@@ -149,6 +149,15 @@ export function validateRecord(type, item) {
     for(const k of ['instagram','strava','website'])if(a[k]&&(typeof a[k]!=='string'||!/^https:\/\//.test(a[k])||safeUrl(a[k])==='#'))throw Error('Author profile links must use HTTPS.');
   }
   if(type==='posts'){
+    const choices=item.en?.routeChoices;
+    if(choices!=null){
+      if(!Array.isArray(choices)||choices.length>5)throw new Error('Add up to five route choices.');
+      const ids=new Set();
+      for(const choice of choices){
+        if(!choice||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(choice.layerId??'')||ids.has(choice.layerId)||typeof choice.title!=='string'||!choice.title.trim()||choice.title.length>80||typeof choice.description!=='string'||!choice.description.trim()||choice.description.length>240)throw new Error('Check each route choice ID, name and description.');
+        ids.add(choice.layerId);
+      }
+    }
     validatePracticalSummary(item.en?.practicalSummary);
     const places=postPlaceSlugs(item),names=item.placeNames??[];
     if(!Array.isArray(places)||places.length>30||places.some(slug=>typeof slug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))||new Set(places).size!==places.length)throw new Error('Choose up to 30 different running places.');

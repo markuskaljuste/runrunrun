@@ -443,6 +443,39 @@
               ]
             },
             {
+              "name": "routeChoices",
+              "label": "Route choices (optional)",
+              "type": "object",
+              "list": {
+                "max": 5,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{title}"
+                }
+              },
+              "description": "Optional route cards at the start of a story. Layer IDs must match the selected prepared map.",
+              "fields": [
+                {
+                  "name": "layerId",
+                  "type": "string",
+                  "label": "Prepared map layer ID",
+                  "required": true
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "label": "Short route name",
+                  "required": true
+                },
+                {
+                  "name": "description",
+                  "type": "text",
+                  "label": "Who this route suits",
+                  "required": true
+                }
+              ]
+            },
+            {
               "name": "body",
               "label": "Story / Sisu",
               "type": "rich-text",

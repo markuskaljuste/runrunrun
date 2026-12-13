@@ -21,7 +21,7 @@ function browser({config={},saved,cookies='session=keep; runograph_ga=client; ru
  const localStorage={getItem(k){if(storageBlocked)throw Error('Blocked');return storage.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('Blocked');storage.set(k,v);},removeItem(k){if(storageBlocked)throw Error('Blocked');storage.delete(k);}};
  const window={addEventListener(type,fn){windowListeners[type]=fn;}};
  runInNewContext(code,{document,window,location,localStorage,Date,URL,Set,JSON,Number,Boolean,encodeURIComponent});
- return {window,scripts,jar,storage,elements,click(action){consent.find(b=>b.dataset.consent===action).listeners.click();},settings(){settings[0].listeners.click();},save(value){elements.get('#cookie-analytics').checked=value;elements.get('#cookie-save').listeners.click();},storageEvent(value){if(value)storage.set(key,JSON.stringify(value));else storage.delete(key);windowListeners.storage({key});},get reloads(){return reloads;}};
+ return {window,scripts,jar,storage,elements,location,linkClick(link){windowListeners.click({target:{closest:()=>link}});},click(action){consent.find(b=>b.dataset.consent===action).listeners.click();},settings(){settings[0].listeners.click();},save(value){elements.get('#cookie-analytics').checked=value;elements.get('#cookie-save').listeners.click();},storageEvent(value){if(value)storage.set(key,JSON.stringify(value));else storage.delete(key);windowListeners.storage({key});},get reloads(){return reloads;}};
 }
 let b=browser();assert.equal(b.scripts.length,0);assert.equal(b.window.dataLayer,undefined);assert.equal(b.elements.get('#cookie-banner').hidden,false);assert.equal(b.window['ga-disable-G-TEST123456'],true);
 b.click('deny');assert.equal(b.scripts.length,0);assert.equal(JSON.parse(b.storage.get(key)).analytics,false);assert.equal(b.elements.get('#cookie-banner').hidden,true);
@@ -71,3 +71,17 @@ const comments=commentsSection({data,slug:'rome',url:p=>p});assert(comments.incl
 if(data.integrations.clarityEnabled){const privacy=readFileSync(new URL('../dist/privacy/index.html',import.meta.url),'utf8');assert(privacy.includes('<h2>Microsoft Clarity</h2>'));assert(privacy.includes('https://privacy.microsoft.com/privacystatement'));assert(privacy.includes('_clck')&&privacy.includes('_clsk'));}
 for(const file of ['index.html','privacy/index.html','journal/prague/index.html']){const path=new URL('../dist/'+file,import.meta.url);if(existsSync(path)){const page=readFileSync(path,'utf8');assert(!page.includes('src="https://www.clarity.ms/'),'Clarity must never load directly from page markup.');}}
 console.log('Passed Clarity checks: fresh and renewed consent, independent providers, denied advertising, single loading, withdrawal and cookie removal, cross-tab changes, blocked storage, preview exclusion, ID validation and form/comment masking.');
+
+// Useful actions must respect the same opt-in, withdrawal and preview guards.
+const actionEvents=b=>b.window.dataLayer?.filter(c=>c[0]==='event'&&c[1]!=='page_view')??[];
+for(const saved of [undefined,remembered(false)]){b=browser({saved});b.window.runographTrack('story_submit_success',{email:'private@example.com'});assert.equal(actionEvents(b).length,0);}
+b=browser({saved:remembered()});b.location.href='https://example.com/journal/barcelona/?email=private@example.com#private';
+const link=(href,map=false)=>({href,hasAttribute:n=>map&&n==='data-map-open',closest:()=>null,classList:{contains:()=>false}});
+b.linkClick(link('https://example.com/assets/routes/barcelona-personal.gpx?private=1'));
+b.linkClick(link('#route-map',true));b.window.runographTrack('story_submit_success',{email:'private@example.com'});b.window.runographTrack('unknown_event');
+assert.deepEqual(Array.from(actionEvents(b),c=>c[1]),['gpx_download','map_open','story_submit_success']);
+for(const event of actionEvents(b)){assert.equal(event[2].story_slug,'barcelona');assert.equal(event[2].page_location,'https://example.com/journal/barcelona/');assert(!JSON.stringify(event).includes('private'));assert(!JSON.stringify(event).includes('email'));}
+b.save(false);b.window.runographTrack('gpx_download');assert.equal(actionEvents(b).length,3);
+for(const config of [{enabled:false},{allowAnalytics:false}]){b=browser({config,saved:remembered()});b.window.runographTrack('gpx_download');assert.equal(actionEvents(b).length,0);}
+b=browser({origin:'http://localhost',saved:remembered()});b.window.runographTrack('map_open');assert.equal(actionEvents(b).length,0);
+console.log('Passed action analytics: consent, denial, withdrawal, preview exclusion, GPX/map clicks, event allowlist and no submitted or URL query data.');

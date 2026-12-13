@@ -13,6 +13,19 @@
  let gaLoaded=false,clarityLoaded=false,choice=null;
  const loaded=()=>gaLoaded||clarityLoaded;
  const cleanUrl=value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.origin+u.pathname:'';}catch{return '';}};
+ // Accept only these actions and derive the story from this page, never form data.
+ window.runographTrack=function(name){
+  if(!['gpx_download','map_open','story_submit_success'].includes(name)||!gaAvailable||!gaLoaded||!choice?.analytics||window['ga-disable-'+id])return;
+  const match=new URL(location.href).pathname.match(/\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?journal\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/i);
+  try{window.gtag('event',name,{...(match?{story_slug:match[1]}:{}),page_location:cleanUrl(location.href),page_referrer:cleanUrl(document.referrer)});}catch{/* Optional measurement must not interrupt the page. */}
+ };
+ window.addEventListener('click',event=>{
+  const link=event.target?.closest?.('a');
+  if(!link)return;
+  let target;try{target=new URL(link.href,location.href);}catch{return;}
+  if(target.origin===new URL(location.href).origin&&/\/assets\/routes\/[a-z0-9-]+\.gpx$/.test(target.pathname))window.runographTrack('gpx_download');
+  else if(link.hasAttribute('data-map-open')||link.closest('.map-source')||link.classList.contains('story-map-link'))window.runographTrack('map_open');
+ });
  function stored(){try{const c=JSON.parse(localStorage.getItem(key)),now=Date.now();return c&&c.version===config.version&&typeof c.analytics==='boolean'&&Number.isFinite(c.updatedAt)&&Number.isFinite(c.expiresAt)&&c.updatedAt<=now&&c.expiresAt>now&&c.expiresAt<=c.updatedAt+lifetime?c:null;}catch{return null;}}
  function clearCookies(){
   const names=document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_?runograph(?:_|$)/i.test(n)||/^_cl(?:ck|sk)$/.test(n));

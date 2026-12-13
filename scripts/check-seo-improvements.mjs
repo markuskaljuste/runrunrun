@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {readContent,root,validateRecord} from './core.mjs';
+import {renderRouteChoices} from './route-choices.mjs';
+import {isFriend} from './guest-authors.mjs';
+import {countryGroups} from './countries.mjs';
+const data=readContent(),base=(process.env.BASE_PATH??'').replace(/\/$/,'');
+const read=path=>readFileSync(resolve(root,'dist',path),'utf8');
+for(const post of data.posts.filter(p=>p.status==='published')){
+ const html=read('journal/'+post.slug+'/index.html');
+ const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ const articles=schemas.filter(s=>s['@type']==='BlogPosting');assert.equal(articles.length,1);
+ const schema=articles[0];assert.equal(schema.headline,post.en.title);assert.equal(schema.datePublished,post.publishedAt||post.date);
+ assert.equal(schema.mainEntityOfPage,data.engagement.publicOrigin+base+'/journal/'+post.slug+'/');
+ assert.equal(schema.author.name,isFriend(post)?post.guestAuthor.name:'Markus');
+ assert.equal(schema.image,data.engagement.publicOrigin+base+post.image);assert(schema.author.image.startsWith('https://'));
+}
+const descriptions=[];
+for(const country of countryGroups(data,'en').filter(c=>c.hasContent)){
+ const html=read('countries/'+country.slug+'/index.html');
+ const description=html.match(/name="description" content="([^"]+)"/)[1];
+ assert.notEqual(description,'Stories from this country.');assert(description.includes(country.name),country.slug+' should name its country');descriptions.push(description);
+}
+assert.equal(new Set(descriptions).size,descriptions.length);
+assert.notEqual(read('journal/castellon-marathon/index.html').match(/name="description" content="([^"]+)"/)[1],read('places/castellon/index.html').match(/name="description" content="([^"]+)"/)[1]);
+const post=data.posts.find(p=>p.slug==='barcelona'),html=read('journal/barcelona/index.html');
+assert(html.indexOf('class="route-choices"')<html.indexOf('class="article-image'));
+assert.equal((html.match(/class="route-choice"/g)||[]).length,3);assert.equal((html.match(/class="route-choice-download"/g)||[]).length,2);
+assert(html.includes('id="route-map"'));assert(html.includes('class="route-choice-stats">About 9 km out and back</p>'));
+assert.equal(renderRouteChoices({...post,routeMap:{...post.routeMap,enabled:false}},p=>p),'');
+assert(!renderRouteChoices({...post,routeMap:{...post.routeMap,downloadsEnabled:false}},p=>p).includes('Download GPX'));
+const bad=structuredClone(post);bad.en.routeChoices.push(bad.en.routeChoices[0]);assert.throws(()=>validateRecord('posts',bad));
+const missing=structuredClone(post);missing.en.routeChoices[0].layerId='not-a-route';assert.throws(()=>renderRouteChoices(missing,p=>p));
+console.log('Passed SEO improvements: article data on every story, unique country/Castellon descriptions, early route choices, map targets and prepared GPX links.');

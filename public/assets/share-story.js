@@ -154,6 +154,7 @@
    status.textContent = 'Saving your story…';
    const result = await request('finish',attempt.id,pass);
    if (result.message !== 'saved') throw new Error(unconfirmed);
+   try { window.runographTrack?.('story_submit_success'); } catch { /* Analytics must never change a confirmed delivery. */ }
    form.reset();
    for (const control of form.querySelectorAll('input, textarea, select')) {
     control.dispatchEvent(new Event(control.type === 'file' || control.type === 'radio' ? 'change' : 'input'));
