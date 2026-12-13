@@ -7,6 +7,10 @@ import {isFriend} from './guest-authors.mjs';
 import {countryGroups} from './countries.mjs';
 const data=readContent(),base=(process.env.BASE_PATH??'').replace(/\/$/,'');
 const read=path=>readFileSync(resolve(root,'dist',path),'utf8');
+const intake=read('share-your-story/index.html');
+assert(intake.includes('content="index,follow"'));
+assert(intake.includes('rel="canonical" href="'+data.engagement.publicOrigin+base+'/share-your-story/"'));
+assert(read('sitemap.xml').includes(data.engagement.publicOrigin+base+'/share-your-story/'));
 for(const post of data.posts.filter(p=>p.status==='published')){
  const html=read('journal/'+post.slug+'/index.html');
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
