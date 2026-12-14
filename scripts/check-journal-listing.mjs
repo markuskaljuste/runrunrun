@@ -48,7 +48,7 @@ assert(home.includes('<h2>Destination stories</h2>'));
 const all=cards(journal).map(card=>data.posts.find(p=>card.includes(`href="${base}/journal/${p.slug}/"`)));
 for(let i=1;i<all.length;i++)assert(comparePostDates(all[i-1],all[i])<=0);
 const storySlugs=html=>cards(html).map(card=>all.find(p=>card.includes(`href="${base}/journal/${p.slug}/"`))?.slug);
-assert.deepEqual(storySlugs(home),all.slice(0,6).map(p=>p.slug));
+assert.deepEqual(storySlugs(home),all.map(p=>p.slug),'Every published story must be crawlable from the homepage HTML.');
 const destinations=countryGroups(data,'en').filter(group=>group.hasContent).map(group=>group.slug);
 for(const story of all){
  const html=load('journal/'+story.slug);

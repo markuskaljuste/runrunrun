@@ -31,9 +31,14 @@ async function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){
 await walk(dist);
 const home=readFileSync(resolve(dist,'index.html'),'utf8'),hero=home.match(/<img class="hero-image"[^>]+>/)[0];
 const latest=home.slice(home.indexOf('id="journal"'),home.indexOf('home-destinations'));
-const latestPhotos=[...latest.matchAll(/<img\b[^>]+>/g)];assert.equal(latestPhotos.length,6);
-for(const [tag] of latestPhotos){assert(tag.includes('loading="eager"'));assert(tag.includes('fetchpriority="low"'));}
-assert.equal((latest.match(/<source type="image\/avif"/g)||[]).length,6);
+const latestPhotos=[...latest.matchAll(/<img\b[^>]+>/g)];
+const publishedCount=readContent().posts.filter(p=>p.status==='published').length;
+assert.equal(latestPhotos.length,publishedCount);
+for(const [index,[tag]] of latestPhotos.entries()){
+ assert(tag.includes(index<6?'loading="eager"':'loading="lazy"'));
+ assert.equal(tag.includes('fetchpriority="low"'),index<6);
+}
+assert.equal((latest.match(/<source type="image\/avif"/g)||[]).length,publishedCount);
 for(const slug of ['parnu','crete-chania','nice-to-monaco']){
  const article=readFileSync(resolve(dist,'journal',slug,'index.html'),'utf8');
  assert(/class="article-image[^>]*><picture class="responsive-picture"><source type="image\/avif"[^>]+><img[^>]+loading="eager" fetchpriority="high"/.test(article));

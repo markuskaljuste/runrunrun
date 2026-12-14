@@ -111,6 +111,7 @@ await import('./check-translations.mjs');
 await import('./check-root-routing.mjs');
 
 await import('./check-journal-listing.mjs');
+await import('./check-latest-stories.mjs');
 
 await import('./check-guest-authors.mjs');
 await import('./check-seo-improvements.mjs');
