@@ -264,6 +264,10 @@
                   {
                     "value": "crete-chania",
                     "label": "Crete: Chania airport and Akrotiri"
+                  },
+                  {
+                    "value": "belgrade",
+                    "label": "Belgrade: riverside long run"
                   }
                 ]
               },
