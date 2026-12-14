@@ -578,13 +578,13 @@
   },
   {
     "slug": "belgrade-waterfront-skyline",
-    "path": "/assets/uploads/belgrade/waterfront-skyline.webp",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belgrade_Waterfront_%28%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4_%D0%BD%D0%B0_%D0%B2%D0%BE%D0%B4%D0%B8%29.jpg",
-    "author": "Petar Milošević",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "labelEn": "Belgrade Waterfront and the riverside promenade, June 2024 (resized and converted to WebP)",
-    "labelEt": "Belgrade Waterfront ja jõeäärne promenaad, juuni 2024 (vähendatud ja WebP-vormingus)",
+    "path": "/assets/uploads/belgrade/waterfront-november-2026.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Belgrade,_looking_at_Belgrade_Waterfront.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "labelEn": "View towards Belgrade Waterfront, 5 November 2026 (resized and converted to WebP)",
+    "labelEt": "Vaade Belgrade Waterfrontile, 5. november 2026 (vähendatud ja WebP-vormingus)",
     "scope": "story"
   }
 ]
