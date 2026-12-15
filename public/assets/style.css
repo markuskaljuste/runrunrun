@@ -153,3 +153,9 @@
 @media(max-width:720px){.story-meta{column-gap:14px;row-gap:12px}.story-meta-group+.story-meta-group:before{display:none}.story-layout>.prose>:not(.story-media):not(.shared-story-media){width:88%}.story-layout>.prose>.story-media,.story-layout>.prose>.shared-story-media{width:100%}.story-layout>.prose .story-media figcaption{padding-inline:6%}}
 
 .story-layout>.prose .story-media img.story-photo-portrait{width:auto;max-width:100%;max-height:85vh;margin-inline:auto}
+
+/* A compact invitation shared by every story and language version. */
+.story-translation-cta{margin-top:0;padding:24px 0;border-top:1px solid var(--line)}
+.prose .story-translation-cta h2{margin:0 0 10px;font-size:21px;line-height:1.3;letter-spacing:-.025em}
+.prose .story-translation-cta p{margin:0;font-size:14px;line-height:1.8}
+.story-translation-cta+.story-comments{margin-top:0}
