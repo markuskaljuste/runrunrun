@@ -1,3 +1,4 @@
+import {renderRouteUploadHelp} from './route-upload-help.mjs';
 import {esc} from './core.mjs';
 
 export const shareStoryPath = '/share-your-story/';
@@ -32,13 +33,8 @@ export function renderShareStory({url, write, shell}) {
  <div class="friend-field"><label for="friend-profile-photo">Profile photo (optional, up to 8 MB) <input id="friend-profile-photo" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-profile-help"></label><small id="friend-profile-help" class="friend-field-note">A clear photo of your face works best. Social media profile photos are usually ideal, but you can choose another photo you like. It may appear beside your name if your story is published. This photo is separate from your route photos.</small></div>
  <fieldset aria-describedby="friend-route-help">
  <legend>How will you share your route? (required)</legend>
- <p class="contact-privacy" id="friend-route-help">If you already have a Google My Maps map, set sharing to “Anyone with the link” and paste the link below. If you don’t have a map, upload a GPX file. Runograph will use it to create a map under the Runograph name if your story is published.</p>
- <details class="contact-notice"><summary>How to import a GPX into Google My Maps</summary><ol>
- <li>On a computer, open <a href="https://mymaps.google.com/" target="_blank" rel="noopener noreferrer">Google My Maps</a> and create a new map.</li>
- <li>In the first layer, click <b>Import</b> and choose the GPX file.</li>
- <li>Click <b>Share</b> and allow anyone with the link to view it.</li>
- <li>Copy the sharing link into this form.</li>
- </ol></details>
+ <p class="contact-privacy" id="friend-route-help">The easiest option is to upload a GPX file. Runograph will use it to create a map under the Runograph name if your story is published. If you already have a Google My Maps map, allow anyone with the link to view it and paste its sharing link below.</p>
+ ${renderRouteUploadHelp(url)}
  <label><input type="radio" name="routeSource" value="map" required style="display:inline-block;width:auto;margin:0 .5em 0 0">Share a Google My Maps link</label>
  <label><input type="radio" name="routeSource" value="gpx" style="display:inline-block;width:auto;margin:0 .5em 0 0">Upload a GPX file</label>
  <label>Google My Maps sharing link <input name="map" type="url" maxlength="${fields.map}" placeholder="https://www.google.com/maps/d/…"></label>

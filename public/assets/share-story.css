@@ -101,3 +101,25 @@
 }
 
 .share-story-intro{max-width:720px;margin-top:24px;font-size:18px;line-height:1.75}.friend-writing-help{font-size:14px;line-height:1.8;margin:0 0 22px;padding:16px 20px;background:#edf0e5;border-left:2px solid #b6c69e;color:#47574c}@media(max-width:580px){.share-story-intro{font-size:16px}}
+
+/* Expandable route guides keep the submission form short until help is needed. */
+#friend-story-form .route-help-intro{margin:12px 0;color:var(--muted);font-size:13px;line-height:1.7}
+#friend-story-form .route-upload-guide{margin:12px 0;border:1px solid var(--line);border-radius:4px;padding:0;background:#fbfbf7;min-width:0}
+#friend-story-form .route-upload-guide>summary{padding:14px 16px;font-size:14px;font-weight:650;line-height:1.5;color:var(--ink)}
+#friend-story-form .route-upload-guide[open]>summary{border-bottom:1px solid var(--line)}
+#friend-story-form .route-guide-body{padding:4px 18px 18px}
+#friend-story-form .route-guide-steps{margin:14px 0 0;padding-left:22px}
+#friend-story-form .route-guide-steps>li{margin:0 0 24px;padding-left:3px;min-width:0}
+#friend-story-form .route-guide-steps>li:last-child{margin-bottom:8px}
+#friend-story-form .route-guide-steps h3{margin:0 0 8px;font:650 15px/1.5 var(--font);letter-spacing:0}
+#friend-story-form .route-guide-body p{font-size:13px;line-height:1.8;color:#47574c;overflow-wrap:anywhere}
+#friend-story-form .route-guide-body a{text-decoration:underline;text-underline-offset:3px}
+#friend-story-form .route-help-image{margin:14px 0 18px}
+#friend-story-form .route-help-image>a{display:block;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff}
+#friend-story-form .route-help-image img{display:block;width:100%;height:auto;object-fit:contain}
+#friend-story-form .route-help-image figcaption{margin-top:7px;font-size:11px;line-height:1.6;color:var(--muted)}
+#friend-story-form .route-help-tip{padding:10px 12px;background:#edf0e5;border-left:2px solid #b6c69e}
+#friend-story-form .route-guide-body .route-help-source{font-size:11px;margin:18px 0 0}
+@media(max-width:500px){#friend-story-form .route-upload-guide>summary{padding:12px;font-size:13px}#friend-story-form .route-guide-body{padding:2px 12px 14px}#friend-story-form .route-guide-steps{padding-left:18px}}
+
+#friend-story-form .route-upload-guide>summary h2{display:inline;margin:0;font:inherit;letter-spacing:0}
