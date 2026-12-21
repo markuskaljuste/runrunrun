@@ -3,8 +3,8 @@ import {esc} from './core.mjs';
 
 export const shareStoryPath = '/share-your-story/';
 const shareStoryEndpoint = 'https://script.google.com/macros/s/AKfycbzEHefCVPtJKzdaw1ugwrRp2gTuGC9Ltq-ir2AYewbGNu_EUflmeQxhVH8WxdMWMAEs6Q/exec';
-const minPhotos = 3;
-const maxPhotos = 8;
+const minPhotos = 1;
+const maxPhotos = 10;
 const maxRatingExplanation = 500;
 const fields = {firstName: 100, lastName: 100, email: 254, destination: 180, route: 2500, story: 12000, clubs: 2500, map: 1000, instagram: 1000, facebook: 1000, website: 1000, strava: 1000};
 const ratingFields = {experience: 'Overall running experience', safety: 'Safety', views: 'Views', surface: 'Running surface'};
@@ -26,17 +26,19 @@ export function renderShareStory({url, write, shell}) {
  <div class="friend-field"><label for="friend-email">Your email <input id="friend-email" name="email" type="email" autocomplete="email" maxlength="${fields.email}" aria-describedby="friend-email-privacy" required></label><small id="friend-email-privacy" class="friend-field-note">Your email stays private and is used to contact you about your submission.</small></div>
  <label>Destination (place and country) <input name="destination" maxlength="${fields.destination}" required></label>
  <p id="friend-writing-help" class="friend-writing-help">No need for polished writing or perfect grammar. Notes and bullet points are welcome; just get your ideas across. Runograph will take care of the wording and grammar.</p>
- <label>Tell us about your run <textarea aria-describedby="friend-writing-help" name="story" rows="7" maxlength="${fields.story}" required placeholder="What made this run worth sharing? Funny, awkward and unexpectedly lovely moments are welcome too."></textarea></label>
+ <label>Tell us about your run <textarea aria-describedby="friend-writing-help friend-route-description-help" name="story" rows="7" maxlength="${fields.story}" required placeholder="What made this run worth sharing? Funny, awkward and unexpectedly lovely moments are welcome too. No GPX? You can include a public Strava activity link here."></textarea></label>
  <label>Route tips <textarea aria-describedby="friend-writing-help" name="route" rows="4" maxlength="${fields.route}" required placeholder="Distance, surface, hills, safety or the best time to run"></textarea></label>
  <label>Know any local running clubs? (optional) <textarea aria-describedby="friend-writing-help" name="clubs" rows="3" maxlength="${fields.clubs}" placeholder="Club names, when they meet, whether runs are free, and any useful links"></textarea></label>
- <div class="friend-field"><label for="friend-photos">Route photos (${minPhotos}–${maxPhotos}, up to 8 MB each) <input id="friend-photos" name="photos" type="file" multiple accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-photo-help" required></label><small id="friend-photo-help" class="friend-field-note">Choose mainly landscape photos showing the route, surface and surroundings. A selfie or two is welcome too, preferably in landscape format.</small></div>
- <div class="friend-field"><label for="friend-profile-photo">Profile photo (optional, up to 8 MB) <input id="friend-profile-photo" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-profile-help"></label><small id="friend-profile-help" class="friend-field-note">A clear photo of your face works best. Social media profile photos are usually ideal, but you can choose another photo you like. It may appear beside your name if your story is published. This photo is separate from your route photos.</small></div>
+ <div class="friend-field"><label for="friend-photos">Route photos (${minPhotos}–${maxPhotos}, up to 8 MB each) <input id="friend-photos" name="photos" type="file" multiple accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-photo-help" required></label><small id="friend-photo-help" class="friend-field-note">Choose mainly landscape photos showing the route, surface and surroundings. A selfie or two is welcome too, preferably in landscape format.</small><label class="friend-photo-choice"><input id="friend-no-photos" name="noPhotos" type="checkbox" value="yes" style="display:inline-block;width:auto;margin:0 .5em 0 0;vertical-align:middle">I don’t have photos. Please find photos of this route.</label><small class="friend-field-note">Runograph will find photos of your route that can be used with permission before publishing.</small></div>
+ <div class="friend-field"><label for="friend-profile-photo">Profile photo (optional, up to 8 MB) <input id="friend-profile-photo" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-profile-help"></label><small id="friend-profile-help" class="friend-field-note">Add a photo of yourself; it doesn’t have to show your face. A Facebook, Instagram or Strava profile photo usually works well. It may appear beside your name if your story is published. This photo is separate from your route photos.</small></div>
  <fieldset aria-describedby="friend-route-help">
  <legend>How will you share your route? (required)</legend>
  <p class="contact-privacy" id="friend-route-help">The easiest option is to upload a GPX file. Runograph will use it to create a map under the Runograph name if your story is published. If you already have a Google My Maps map, allow anyone with the link to view it and paste its sharing link below.</p>
  ${renderRouteUploadHelp(url)}
  <label><input type="radio" name="routeSource" value="map" required style="display:inline-block;width:auto;margin:0 .5em 0 0">Share a Google My Maps link</label>
  <label><input type="radio" name="routeSource" value="gpx" style="display:inline-block;width:auto;margin:0 .5em 0 0">Upload a GPX file</label>
+ <label><input type="radio" name="routeSource" value="description" style="display:inline-block;width:auto;margin:0 .5em 0 0">I don’t have a GPX file or a My Maps map</label>
+ <p class="contact-privacy" id="friend-route-description-help">No GPX or map? Add a public Strava activity link in “Tell us about your run”, or describe the roads, paths and landmarks you passed. Runograph will try to reconstruct your route as accurately as possible from the information available. The route may be approximate.</p>
  <label>Google My Maps sharing link <input name="map" type="url" maxlength="${fields.map}" placeholder="https://www.google.com/maps/d/…"></label>
  <label>GPX file (up to 8 MB) <input name="gpx" type="file" accept=".gpx,application/gpx+xml"></label>
  <details class="contact-notice"><summary>Hide the exact start and finish of a loop (optional)</summary>
@@ -54,7 +56,7 @@ export function renderShareStory({url, write, shell}) {
  <p class="contact-privacy" id="friend-ratings-help">Use a 10-point scale, where 1 is the lowest score and 10 is the highest. Add a short explanation for each of the four scores.</p>
  ${Object.entries(ratingFields).map(([key,label])=>`<div class="friend-rating"><label>${label} <input name="rating-${key}" type="number" min="1" max="10" step="1" inputmode="numeric" style="max-width:6rem" required></label><label>${label} explanation <input name="rating-${key}-explanation" maxlength="${maxRatingExplanation}" required pattern=".*\\S.*"></label></div>`).join('')}
  </fieldset>
- <p class="contact-privacy">Use photos you have permission to share. Check that your GPX file or map doesn’t show private locations.</p>
+ <p class="contact-privacy">Use photos you have permission to share. Check that any GPX file, map or activity link you share doesn’t reveal private locations.</p>
  <p class="contact-privacy" id="friend-submission-rules">${submissionRules}</p>
  <p class="contact-privacy" id="friend-advertising-rule">Advertising for companies, products or services requires a separate agreement. Contact <a href="mailto:runograph01@gmail.com">runograph01@gmail.com</a> about collaborations.</p>
  <label><input name="acceptedRules" type="checkbox" value="yes" required aria-describedby="friend-submission-rules friend-advertising-rule" style="display:inline-block;width:auto;margin:0 .5em 0 0;vertical-align:middle">I agree to the author credit and advertising rules.</label>
@@ -67,20 +69,33 @@ export function renderShareStory({url, write, shell}) {
   const choice = friendForm.elements.routeSource.value;
   friendForm.elements.map.required = choice === 'map';
   friendForm.elements.gpx.required = choice === 'gpx';
+  friendForm.elements.map.disabled = choice !== 'map';
+  friendForm.elements.gpx.disabled = choice !== 'gpx';
  }
  friendForm.elements.routeSource.forEach(input => input.addEventListener('change', updateRouteFields));
  updateRouteFields();
  function updatePhotoValidity() {
   const photos = friendForm.elements.photos;
   const count = photos.files.length;
-  photos.setCustomValidity(count < ${minPhotos} || count > ${maxPhotos} ? 'Choose ${minPhotos} to ${maxPhotos} photos of the route.' : '');
+  const noPhotos = friendForm.elements.noPhotos.checked;
+  photos.required = !noPhotos;
+  photos.disabled = noPhotos;
+  photos.setCustomValidity(!noPhotos && (count < ${minPhotos} || count > ${maxPhotos}) ? 'Choose ${minPhotos} to ${maxPhotos} route photos, or select “I don’t have photos”.' : '');
  }
  const tips = friendForm.elements.route;
  const updateRouteTips = () => tips.setCustomValidity(tips.value.trim() ? '' : 'Add your route tips.');
  tips.addEventListener('input', updateRouteTips);
  friendForm.elements.photos.addEventListener('change', updatePhotoValidity);
+ friendForm.elements.noPhotos.addEventListener('change', updatePhotoValidity);
+ friendForm.elements.noPhotos.addEventListener('input', updatePhotoValidity);
+ friendForm.addEventListener('reset', () => queueMicrotask(() => {
+  updateRouteFields();
+  updatePhotoValidity();
+  updateRouteTips();
+ }));
  updatePhotoValidity();
  </script>`;
  write(shareStoryPath, shell('en',shareStoryPath.slice(1),'Share your running story','Share a running route, photos and your experience. Runograph reviews your submission and creates a Stories by Friends article credited to you.',
   `<section class="section page-heading"><div class="eyebrow">Stories by Friends</div><h1>Share your running story</h1><p class="share-story-intro">Share your running route, experience and photos. Runograph will use your input to create an article credited to you, which we’ll review before publishing.</p></section>${form}`, {noindex:false}));
 }
+

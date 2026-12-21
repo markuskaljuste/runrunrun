@@ -125,9 +125,11 @@
   const source = new FormData(form);
   source.delete('quickAnswer');
   const story = Object.fromEntries([...source].filter(([,value])=>typeof value==='string'));
-  const uploads = [...source.getAll('photos').map(file=>({file,kind:'photo'}))];
+  story.noPhotos = source.get('noPhotos') === 'yes' ? 'yes' : '';
+  if (story.routeSource !== 'map') story.map = '';
+  const uploads = story.noPhotos === 'yes' ? [] : source.getAll('photos').filter(file=>file?.size).map(file=>({file,kind:'photo'}));
   if (source.get('profilePhoto')?.size) uploads.push({file:source.get('profilePhoto'),kind:'portrait'});
-  if (source.get('gpx')?.size) uploads.push({file:source.get('gpx'),kind:'gpx'});
+  if (story.routeSource === 'gpx' && source.get('gpx')?.size) uploads.push({file:source.get('gpx'),kind:'gpx'});
   story.files = uploads.map(({file,kind})=>({kind,size:file.size,extension:file.name.split('.').pop().toLowerCase()}));
   if (story.files.some(file=>!file.size || file.size>8_000_000)) {
    status.textContent = 'Each attachment can be up to 8 MB.';
@@ -177,3 +179,4 @@
  });
  loadChallenge();
 })();
+
