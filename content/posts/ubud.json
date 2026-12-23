@@ -9,7 +9,7 @@
     "Bali",
     "Ubud"
   ],
-  "image": "/assets/uploads/ubud/tropical-road-far-ubud.webp",
+  "image": "/assets/uploads/ubud/ubud-rice-fields-road-cover.webp",
   "coverFit": "cover",
   "routeMap": {
     "enabled": true,
@@ -44,11 +44,11 @@
       "terrain": "Mostly asphalt and narrow paved paths. Expect climbs and descents, plus steps on the longer club route.",
       "keepInMind": "Start early for quieter roads. Watch for scooters, loose dogs and occasional broken surfaces, and keep a drink handy."
     },
-    "imageAlt": "FAR Ubud runners following a narrow asphalt road surrounded by palms and dense tropical greenery",
-    "imageCaption": "Quiet roads and tropical greenery on the longer run with FAR Ubud.",
+    "imageAlt": "A quiet asphalt road curving past rice fields and coconut palms in Ubud, Bali",
+    "imageCaption": "A quiet road between rice fields and palms in Ubud.",
     "seoTitle": "Running in Ubud: rice fields, FAR Run Club & GPX | Runograph",
     "seoDescription": "First-hand running in Ubud, Bali: rice-field paths, a 22 km FAR Ubud club run and a shorter route from TUJU, with photos, maps, GPX and December tips.",
-    "socialImage": "/assets/uploads/ubud/tropical-road-far-ubud.webp",
+    "socialImage": "/assets/uploads/ubud/ubud-rice-fields-road-cover.webp",
     "routeChoices": [
       {
         "layerId": "far-long-run",
