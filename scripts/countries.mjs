@@ -9,7 +9,7 @@ import {shareStoryCta} from './friend-stories.mjs';
 export const countrySlugs=post=>postCountries(post).length?postCountries(post):['general'];
 export function countryName(slug,lang,data){return slug==='general'?(lang==='et'?'Üldine':'General'):data.countries.find(c=>c.slug===slug)?.[lang].name||slug;}
 const countryFlags=Object.freeze({belgium:'🇧🇪',croatia:'🇭🇷',czechia:'🇨🇿','dominican-republic':'🇩🇴',estonia:'🇪🇪',france:'🇫🇷',greece:'🇬🇷',indonesia:'🇮🇩',italy:'🇮🇹',latvia:'🇱🇻',lithuania:'🇱🇹',malaysia:'🇲🇾',monaco:'🇲🇨',montenegro:'🇲🇪',portugal:'🇵🇹',serbia:'🇷🇸',spain:'🇪🇸',thailand:'🇹🇭',turkey:'🇹🇷',ukraine:'🇺🇦'});
-export const countryFlag=slug=>countryFlags[slug]||'';
+export const countryFlag=slug=>Object.hasOwn(countryFlags,slug)?countryFlags[slug]:'';
 export function countryLabel(slug,lang,data){const flag=countryFlag(slug);return esc(countryName(slug,lang,data))+(flag?` <span class="country-flag" aria-hidden="true">${flag}</span>`:'');}
 export const publishedPlaces=data=>(data.places??[]).filter(p=>p.status==='published');
 const asset=(path,url)=>{const value=path||'/assets/forest.jpg';return value.startsWith('/')?url(value):safeUrl(value);};
