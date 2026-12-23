@@ -26,7 +26,7 @@ import {sharedStoryMedia} from './story-media.mjs';
 import {redirectPage} from './redirects.mjs';
 import { renderMetadata } from './metadata.mjs';
 import {consentMarkup,buildPrivacyPages,verificationTag} from './privacy.mjs';
-import {countrySlugs,countryName,countryGroups,countryBrowse,buildCountryPages,buildPlacePages,publishedPlaces} from './countries.mjs';
+import {countrySlugs,countryName,countryLabel,countryGroups,countryBrowse,buildCountryPages,buildPlacePages,publishedPlaces} from './countries.mjs';
 import {renderShareStory,shareStoryLink,shareStoryCta,shareStoryPath} from './friend-stories.mjs';
 const data=readContent();validateAll(data);
 const base=(process.env.BASE_PATH??'').replace(/\/$/,'');
@@ -50,7 +50,7 @@ const posts=published('posts');
 const destinationOrder=countryGroups(data,'en').filter(group=>group.hasContent).map(group=>group.slug);
 const minutes=text=>Math.max(1,Math.ceil(text.split(/\s+/).length/200));
 const category=(p,t)=>t[p.category+'Cat']??p.category;
-function postCountryLinks(post,lang){return countrySlugs(post).map(slug=>`<a href="${url('/'+lang+'/countries/'+slug+'/')}">${esc(countryName(slug,lang,data))}</a>`).join(' <span aria-hidden="true">·</span> ');}
+function postCountryLinks(post,lang){return countrySlugs(post).map(slug=>`<a href="${url('/'+lang+'/countries/'+slug+'/')}">${countryLabel(slug,lang,data)}</a>`).join(' <span aria-hidden="true">·</span> ');}
 function card(p,lang,{showScore=true,headingLevel=3,eager=false}={}){
  const heading=headingLevel===2?'h2':'h3';
  const t=translations[lang],contentLang=storyLanguage(p,lang),v=storyFields(p,lang),href=url(storyPath(p,lang));
@@ -108,7 +108,7 @@ for(const lang of ['en']){
  const path='journal/',items=posts,cats=[...new Set(items.flatMap(countrySlugs))];
  const cityOptions=[...new Map(items.flatMap(p=>storyPlaceEntries(p,data,lang)).map(entry=>[storyPlaceKey(entry),entry.name]))].sort((a,b)=>a[1].localeCompare(b[1],lang));
  const cityFilter=`<label class="city-select">${lang==='et'?'Linn või koht':'City or place'}<select data-place-filter><option value="all">${lang==='et'?'Kõik kohad':'All places'}</option>${cityOptions.map(([key,label])=>`<option value="${esc(key)}">${esc(label)}</option>`).join('')}</select></label>`;
- write('/'+lang+'/'+path,shell(lang,path,t.journal,t.latestIntro,`<section class="page-heading section"><h1>${t.latest}</h1><a class="text-link country-all" href="${url('/'+lang+'/countries/')}">${lang==='et'?'Vaata riike':'Browse countries'}</a></section><section class="section listing"><div class="listing-tools journal-tools"><div class="filters" role="group" aria-label="${lang==='et'?'Filtreeri riigi järgi':'Filter by country'}"><button class="active" data-filter="all" aria-pressed="true">${lang==='en'?'All':'Kõik'}</button>${cats.map(cat=>`<button data-filter="${cat}" aria-pressed="false">${esc(countryName(cat,lang,data))}</button>`).join('')}</div>${cityFilter}<label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="${t.search}" aria-label="${t.search}"></label></div><p class="results-count" aria-live="polite">${items.length} ${t.stories.toLowerCase()}</p><div class="card-grid" data-list>${items.map(p=>card(p,lang,{headingLevel:2})).join('')}</div><p class="empty-state" hidden>${t.empty}</p></section>`));
+ write('/'+lang+'/'+path,shell(lang,path,t.journal,t.latestIntro,`<section class="page-heading section"><h1>${t.latest}</h1><a class="text-link country-all" href="${url('/'+lang+'/countries/')}">${lang==='et'?'Vaata riike':'Browse countries'}</a></section><section class="section listing"><div class="listing-tools journal-tools"><div class="filters" role="group" aria-label="${lang==='et'?'Filtreeri riigi järgi':'Filter by country'}"><button class="active" data-filter="all" aria-pressed="true">${lang==='en'?'All':'Kõik'}</button>${cats.map(cat=>`<button data-filter="${cat}" aria-pressed="false">${countryLabel(cat,lang,data)}</button>`).join('')}</div>${cityFilter}<label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="${t.search}" aria-label="${t.search}"></label></div><p class="results-count" aria-live="polite">${items.length} ${t.stories.toLowerCase()}</p><div class="card-grid" data-list>${items.map(p=>card(p,lang,{headingLevel:2})).join('')}</div><p class="empty-state" hidden>${t.empty}</p></section>`));
  for(const p of items){renderStoryPage(p,'en');if(previewDrafts)write('/en/preview/'+p.slug+'/',redirectPage(url('/en/journal/'+p.slug+'/'),{origin}));}
  if(previewDrafts){
   write('/en/preview/comments/',shell('en','preview/comments/','Comments preview','',`<section class="section"><div class="prose">${commentsSection({data,slug:'rome',url,preview:true})}</div></section>`,{noindex:true,comments:true}));
