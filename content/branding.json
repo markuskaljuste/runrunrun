@@ -19,7 +19,7 @@
       "name": "On",
       "logo": "/assets/uploads/on-logo-black.webp",
       "url": "https://www.on.com/",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
