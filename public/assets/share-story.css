@@ -226,3 +226,11 @@
  .friend-step-body{padding:1px 15px 18px}.story-intake #friend-story-form .friend-field-note{font-size:10px}.friend-step-actions{gap:10px;margin-top:19px}.story-intake .button{font-size:11px;padding:11px 13px;gap:10px}.friend-keep-note{font-size:9px}.friend-choices{gap:7px;flex-wrap:wrap}.story-intake .contact-form .friend-choices label{font-size:11px;padding:10px;flex-basis:30%}.friend-choice-note p{font-size:11px}.friend-name-fields{gap:9px}.friend-score-grid{grid-template-columns:1fr;gap:10px}.friend-form-note{font-size:10px}.friend-form-privacy{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.friend-progress-track>span{transition:none}}
+.friend-success-dialog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:36px;border:1px solid #dce2d3;border-radius:18px;background:var(--cream,#f7f6ef);color:var(--ink,#26362c);box-shadow:0 22px 80px #17271d38}
+.friend-success-dialog::backdrop{background:#14291fb3}
+.friend-success-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:22px;border-radius:50%;background:#e3ead8;color:var(--green,#263e30);font-size:26px}
+.friend-success-dialog h2{font-size:30px;line-height:1.15;letter-spacing:-.04em;margin:0 0 20px}
+.friend-success-dialog p{font-size:15px;line-height:1.75;margin:0 0 16px;color:var(--muted,#6d7767)}
+.friend-success-dialog .button{font-size:14px;min-height:44px;margin-top:8px;padding:12px 24px}
+.friend-success-dialog .button:focus-visible,#friend-test-status:focus-visible{outline:3px solid #a9b854;outline-offset:4px}
+@media(max-width:480px){.friend-success-dialog{padding:26px 22px}.friend-success-dialog h2{font-size:28px}}

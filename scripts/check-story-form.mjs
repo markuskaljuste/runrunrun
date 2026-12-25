@@ -13,6 +13,10 @@ for(const key of ['experience','safety','views','surface']){
 assert(html.includes('name="noPhotos" value="yes" checked hidden'));assert(html.includes('value="description" checked'));
 assert(html.includes('data-route-guides hidden'));assert(html.includes('garmin-export'));assert(html.includes('mymaps-share'));
 assert(html.includes('name="acceptedRules" type="checkbox" value="yes" required'));assert(html.includes('id="friend-challenge-answer"'));
+assert.match(html,/<dialog[^>]+id="friend-success-dialog"[^>]+aria-labelledby="friend-success-title"[^>]+aria-describedby="friend-success-next friend-success-contact"/);
+assert(html.includes('email you a preview before publishing'));assert(html.includes('email address you provided'));
+assert.match(html,/<button[^>]+id="friend-success-close"[^>]+autofocus/);
+assert(html.indexOf('id="friend-test-status"')>html.lastIndexOf('</details>'),'Confirmation must remain visible after the steps close.');
 
 const make=(tag='DIV')=>({tagName:tag,dataset:{},listeners:{},value:'',disabled:false,required:false,hidden:false,open:false,files:[],style:{},textContent:'',classes:new Set(),addEventListener(n,fn){(this.listeners[n]??=[]).push(fn);},emit(n,event={target:this}){for(const fn of this.listeners[n]||[])fn(event);},hasAttribute(n){return n in this.attributes;},attributes:{},classList:{toggle(){}},setCustomValidity(v){this.customError=v;},get validity(){return {valid:!this.customError&&(!this.required||(this.type==='checkbox'?this.checked:this.type==='file'?this.files.length>0:!!this.value))};},focus(){this.focused=true;},reportValidity(){this.reported=true;this.form?.emit('invalid',{target:this});return this.validity.valid;},scrollIntoView(){this.scrolled=true;},closest(selector){if(selector==='[data-story-step]')return this.step;return null;}});
 const form=make('FORM');form.attributes['data-story-steps']='';form.elements={};

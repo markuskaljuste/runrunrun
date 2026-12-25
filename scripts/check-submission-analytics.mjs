@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const code=readFileSync(new URL('../public/assets/share-story.js',import.meta.url),'utf8');
-async function submit({ok=true,message='saved',throwTracker=false,values={}}={}){
+async function submit({ok=true,message='saved',throwTracker=false,dialogMode='supported',closeDialog=false,values={}}={}){
  const listeners=new Map(),events=[];let submitted;
- const element=()=>({value:'',disabled:false,hidden:true,dataset:{},children:[],listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(){},append(child){this.children.push(child);},remove(){}});
+ const element=()=>({value:'',disabled:false,hidden:true,dataset:{},children:[],listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(){},append(child){this.children.push(child);},remove(){},focus(){this.focused=true;}});
  const form={...element(),dataset:{shareStoryEndpoint:'https://script.google.com/macros/s/TEST/exec'},elements:[],reportValidity:()=>true,querySelectorAll:()=>[],reset(){this.resetCalled=true;}};
  const status=element(),answer=element(),ids={'friend-story-form':form,'friend-test-status':status,'test-friend-form':element(),'friend-challenge-question':element(),'friend-challenge-answer':answer,'friend-challenge-retry':element()};
+ const dialog={...element(),showModal(){if(dialogMode==='throws')throw Error('Display error');this.shown=true;this.open=true;},close(){this.open=false;this.listeners.close();}};
+ if(dialogMode!=='absent'){ids['friend-success-dialog']=dialog;ids['friend-success-close']=element();}
  const respond=params=>queueMicrotask(()=>{
   if(params.action==='start')submitted=JSON.parse(params.story);
   const data={type:'runograph-friends-result',nonce:params.nonce,ok:params.action==='finish'?ok:true,message:params.action==='finish'?message:'ready',challenge:{token:'token',question:'1 + 1'}};
@@ -20,11 +22,15 @@ async function submit({ok=true,message='saved',throwTracker=false,values={}}={})
  runInNewContext(code,{document,window,location:{origin:'https://runograph.com'},URL,URLSearchParams,FormData,crypto:{getRandomValues(array){return array.fill(1);}},setTimeout,clearTimeout,addEventListener:(name,fn)=>listeners.set(fn,fn),removeEventListener:(name,fn)=>listeners.delete(fn),queueMicrotask,console});
  await new Promise(setImmediate);answer.value='2';
  await form.listeners.submit({preventDefault(){}});
- return {events,status:status.textContent,reset:!!form.resetCalled,submitted};
+ if(closeDialog&&dialog.open)ids['friend-success-close'].listeners.click();
+ return {events,status:status.textContent,reset:!!form.resetCalled,submitted,dialogShown:!!dialog.shown,dialogOpen:!!dialog.open,statusFocused:!!status.focused};
 }
-let result=await submit();assert.deepEqual(result.events,['story_submit_success']);assert(result.reset);assert(result.status.includes('sent for review'));
-for(const options of [{ok:false,message:'server-error'},{message:'unconfirmed'}]){result=await submit(options);assert.deepEqual(result.events,[]);assert(!result.reset);assert(!result.status.includes('sent for review'));}
+let result=await submit();assert.deepEqual(result.events,['story_submit_success']);assert(result.reset);assert(result.status.includes('sent for review'));assert(result.dialogShown);assert(result.dialogOpen);
+for(const options of [{ok:false,message:'server-error'},{message:'unconfirmed'}]){result=await submit(options);assert.deepEqual(result.events,[]);assert(!result.reset);assert(!result.status.includes('sent for review'));assert(!result.dialogShown);}
 result=await submit({throwTracker:true});assert(result.reset);assert(result.status.includes('sent for review'));
+result=await submit({closeDialog:true});assert(result.dialogShown);assert(!result.dialogOpen);assert(result.statusFocused);assert(result.status.includes('email you a preview before publishing'));assert(result.status.includes('email address you provided'));
+for(const dialogMode of ['absent','throws']){result=await submit({dialogMode});assert(result.reset);assert(result.status.includes('sent for review'));assert(result.status.includes('email you a preview'));assert.deepEqual(result.events,['story_submit_success']);}
+console.log('Passed submission confirmation: only confirmed saves open the dialog; close restores focus to the visible next steps; unavailable dialogs retain the success message.');
 console.log('Passed submission analytics: only confirmed saved responses count once; failures and unexpected responses do not count; blocked tracking never changes successful delivery.');
 
 result=await submit({values:{routeSource:'description',noPhotos:'yes','rating-safety-explanation':'   ','rating-views-explanation':'Rice fields.'}});

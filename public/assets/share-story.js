@@ -8,6 +8,9 @@
  const question = document.getElementById('friend-challenge-question');
  const answer = document.getElementById('friend-challenge-answer');
  const retry = document.getElementById('friend-challenge-retry');
+ const successDialog = document.getElementById('friend-success-dialog');
+ successDialog?.addEventListener('close',() => status.focus({preventScroll:true}));
+ document.getElementById('friend-success-close')?.addEventListener('click',() => successDialog?.close());
  if (location.origin !== origin || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
   status.textContent = 'Open this form at runograph.com to submit a story.';
   return;
@@ -186,7 +189,9 @@
    }
    attempt = undefined;
    challenge = undefined;
-   status.textContent = 'Thanks. Your story and attachments were sent for review.';
+   status.textContent = 'Thanks. Your story was sent for review. I’ll put together your destination story and email you a preview before publishing. If I have any questions, I’ll write to the email address you provided.';
+   // A display problem must never turn a confirmed save into a delivery error.
+   try { successDialog?.showModal(); } catch { status.focus({preventScroll:true}); }
   } catch (error) {
    if (error.message === 'quick-check') {
     status.textContent = 'The answer was incorrect or the quick check expired. Please try again.';
