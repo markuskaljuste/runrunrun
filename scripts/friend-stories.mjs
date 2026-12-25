@@ -1,101 +1,49 @@
 import {renderRouteUploadHelp} from './route-upload-help.mjs';
 import {esc} from './core.mjs';
 
-export const shareStoryPath = '/share-your-story/';
-const shareStoryEndpoint = 'https://script.google.com/macros/s/AKfycbzEHefCVPtJKzdaw1ugwrRp2gTuGC9Ltq-ir2AYewbGNu_EUflmeQxhVH8WxdMWMAEs6Q/exec';
-const minPhotos = 1;
-const maxPhotos = 10;
-const maxRatingExplanation = 500;
-const fields = {firstName: 100, lastName: 100, email: 254, destination: 180, route: 2500, story: 12000, clubs: 2500, map: 1000, instagram: 1000, facebook: 1000, website: 1000, strava: 1000};
-const ratingFields = {experience: 'Overall running experience', safety: 'Safety', views: 'Views', surface: 'Running surface'};
-const submissionRules = 'A Runograph admin reviews each submission before publishing. If your story is published, your name will appear alongside it and any personal links you provide may also be shown. Your email is used to contact you about your submission.';
+export const shareStoryPath='/share-your-story/';
+const shareStoryEndpoint='https://script.google.com/macros/s/AKfycbzEHefCVPtJKzdaw1ugwrRp2gTuGC9Ltq-ir2AYewbGNu_EUflmeQxhVH8WxdMWMAEs6Q/exec';
+const fields={firstName:100,lastName:100,email:254,destination:180,route:2500,story:12000,clubs:2500,map:1000,instagram:1000,facebook:1000,website:1000,strava:1000};
+const ratingFields={experience:'Overall experience',safety:'Safety',views:'Views',surface:'Running surface'};
+const submissionRules='A Runograph admin reviews each submission before publishing. If your story is published, your name will appear alongside it and any personal links you provide may also be shown. Your email is used to contact you about your submission.';
+export function shareStoryLink(url,current=false){return `<a class="share-story-nav" href="${url(shareStoryPath)}"${current?' aria-current="page"':''}>Share your Story</a>`;}
+export function shareStoryCta(url){return `<section id="share-a-run" class="section share-story-section" aria-labelledby="share-a-run-title"><div class="share-story-panel"><div><div class="eyebrow">Stories by Friends</div><h2 id="share-a-run-title">Got a route worth sharing?</h2><p>Tell about a run you loved and share the route and a few photos.</p></div><a class="button button-green" href="${url(shareStoryPath)}">Share your Story</a></div></section>`;}
+function summary(n,title,hint,optional=false){return `<summary><span class="friend-step-number" aria-hidden="true">${n}</span><span class="friend-step-copy"><span class="friend-step-title">${title}${optional?' <span class="friend-optional-tag">Optional</span>':''}</span><span class="friend-step-hint">${hint}</span></span><span class="friend-step-state" data-step-state></span><span class="friend-step-chevron" aria-hidden="true"></span></summary>`;}
 
-export function shareStoryLink(url, current = false) {
- return `<a class="share-story-nav" href="${url(shareStoryPath)}"${current?' aria-current="page"':''}>Share your Story</a>`;
+export function renderShareStory({url,write,shell,data}){
+ const portrait=data?.images?.about?.src;
+ const intro=`<aside class="story-intake-intro"><div class="eyebrow">Stories by Friends</div><h1>Share your <span>running story.</span></h1><p class="story-intake-description">A few notes are enough. I’ll turn them into an article and send it to you before publishing, with your name and links.</p><div class="story-intake-reassurance"><span aria-hidden="true">✓</span><p><strong>No GPX? No photos? That’s okay.</strong><br>You can still share your run.</p></div><div class="story-intake-after"><h2>What happens next?</h2><p>I put the story together, check it with you, then publish it with your author credit. Your email stays private.</p><div class="story-intake-author">${portrait?`<img src="${esc(url(portrait))}" alt="" width="28" height="28" loading="lazy">`:''}<span>Markus · Runograph</span></div></div></aside>`;
+ const form=`<div class="story-intake-main"><div class="friend-form-progress"><strong>Three simple steps</strong><span class="friend-progress-track" aria-hidden="true"><span data-step-progress></span></span><span data-step-count aria-live="polite">0 of 3 complete</span></div>
+ <form id="friend-story-form" class="contact-form" method="post" novalidate data-story-steps data-share-story-endpoint="${esc(shareStoryEndpoint)}" data-clarity-mask="true">
+ <details class="friend-step" id="friend-step-1" data-story-step="1">${summary(1,'Your run','Where you ran &amp; what it was like')}<div class="friend-step-body">
+ <label>Where did you run?<input name="destination" maxlength="${fields.destination}" required placeholder="e.g. Ubud, Bali · or a marathon name"></label>
+ <label>Tell me about the run<textarea id="friend-story" name="story" rows="4" maxlength="${fields.story}" required aria-describedby="friend-writing-help" placeholder="What was it like? What stood out? What would you tell another runner?"></textarea></label><p id="friend-writing-help" class="friend-field-note">Write as you’d tell a friend. Notes and bullet points are welcome.</p>
+ <label class="friend-route-tips">A few practical tips<textarea id="friend-route-tips" name="route" rows="2" maxlength="${fields.route}" required placeholder="Route, distance, surface, hills, traffic, water stops or when to go"></textarea></label>
+ <details class="friend-extra"><summary>Know a local run club? <span>Optional</span></summary><label>Club details<textarea name="clubs" rows="2" maxlength="${fields.clubs}" placeholder="Name, meeting point, time or a useful link"></textarea></label></details>
+ <div class="friend-step-actions"><span class="friend-keep-note">You can come back and edit.</span><button type="button" class="button button-green" data-next-step="2">Next: photos &amp; route <span aria-hidden="true">→</span></button></div></div></details>
+
+ <details class="friend-step" id="friend-step-2" data-story-step="2">${summary(2,'Photos &amp; route','Add what you have, or let me help',true)}<div class="friend-step-body">
+ <fieldset class="friend-choice-group"><legend>Any photos from the run?</legend><p class="friend-field-note">Route photos are lovely to have. It’s okay if you don’t have any.</p><div class="friend-choices"><label><input type="radio" name="photoChoice" value="upload">Add photos</label><label><input type="radio" name="photoChoice" value="help" checked>I don’t have photos</label></div></fieldset>
+ <input type="checkbox" id="friend-no-photos" name="noPhotos" value="yes" checked hidden>
+ <div class="friend-choice-note" data-photo-panel="help"><p>I’ll look for suitable photos of your route before publishing.</p></div>
+ <div data-photo-panel="upload" hidden><label class="friend-file-box" for="friend-photos">Choose route photos<input id="friend-photos" name="photos" type="file" multiple accept=".jpg,.jpeg,.png,.webp" disabled aria-describedby="friend-photo-help"></label><p id="friend-photo-help" class="friend-field-note">1–10 photos, up to 8 MB each. Mainly landscape photos showing the route, surface and surroundings. A selfie or two is welcome too.</p></div>
+ <fieldset class="friend-choice-group friend-route-choice"><legend>How would you like to share the route?</legend><p class="friend-field-note">A link, a file, or simply your description.</p><div class="friend-choices"><label><input type="radio" name="routeSource" value="link">Activity / map link</label><label><input type="radio" name="routeSource" value="gpx">GPX file</label><label><input type="radio" name="routeSource" value="description" checked>No link or file</label></div></fieldset>
+ <div class="friend-choice-note" data-route-panel="description"><p>Your notes from step 1 are enough to get started. I’ll ask if I need more detail to put the route together.</p><p class="friend-field-note">Include the start, finish and a few roads or landmarks in your tips. A route created from a description may be approximate.</p><button type="button" class="friend-text-button" data-open-step="1" data-focus-route>Add route details</button></div>
+ <div class="friend-choice-note" data-route-panel="link" hidden><label for="friend-route-link">Public Strava activity or Google My Maps link<input id="friend-route-link" name="routeLink" type="url" maxlength="${fields.map}" placeholder="Paste your activity or map link" disabled></label><p class="friend-field-note">Check that it opens without signing in and doesn’t reveal private locations.</p></div>
+ <div data-route-panel="gpx" hidden><label class="friend-file-box">Choose a GPX file<input name="gpx" type="file" accept=".gpx,application/gpx+xml" disabled></label><p class="friend-field-note">Up to 8 MB. Check that the route doesn’t reveal a private start or finish location.</p><details class="friend-extra"><summary>Hide a private start or finish <span>Optional</span></summary><p class="friend-field-note">If the run started or ended at a private address, trim those access stretches first. Keep the public loop and move the GPX’s start and finish to a public point on it. You can ask AI to help and check the result on a map before sharing.</p><blockquote>Keep the full public loop in this GPX. Trim any private approach and return stretches. Reorder the points so the loop starts and ends at a different public point on the recorded route. Remove timestamps and start or finish markers. Export a new GPX. If the remaining points can’t form a closed loop along the recorded route, flag the gap and leave it open.</blockquote></details></div>
+ <div data-route-guides hidden>${renderRouteUploadHelp(url)}</div>
+ <div class="friend-step-actions"><button type="button" class="friend-text-button" data-open-step="1">Back</button><button type="button" class="button button-green" data-next-step="3">Next: your details <span aria-hidden="true">→</span></button></div></div></details>
+
+ <details class="friend-step" id="friend-step-3" data-story-step="3">${summary(3,'You &amp; your ratings','Author credit, contact &amp; four quick scores')}<div class="friend-step-body">
+ <div class="friend-name-fields"><label>First name<input name="firstName" autocomplete="given-name" maxlength="${fields.firstName}" required></label><label>Last name<input name="lastName" autocomplete="family-name" maxlength="${fields.lastName}" required></label></div>
+ <label>Your email<input name="email" type="email" autocomplete="email" maxlength="${fields.email}" required aria-describedby="friend-email-privacy"></label><p id="friend-email-privacy" class="friend-field-note">Kept private. I’ll use it to check the story with you.</p>
+ <fieldset class="friend-rating-group"><legend>How would you rate the run?</legend><p class="friend-field-note">1 = lowest · 10 = highest</p><div class="friend-score-grid">${Object.entries(ratingFields).map(([key,label])=>`<label>${label}<select name="rating-${key}" required><option value="">—</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>`).join('')}</div><details class="friend-extra"><summary>Add a note to your scores <span>Optional</span></summary>${Object.entries(ratingFields).map(([key,label])=>`<label>${label}<input name="rating-${key}-explanation" maxlength="500" placeholder="A short reason, if you’d like to add one"></label>`).join('')}</details></fieldset>
+ <details class="friend-extra"><summary>Your profile photo &amp; links <span>Optional</span></summary><label>Profile photo<input name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-profile-help"></label><p id="friend-profile-help" class="friend-field-note">Up to 8 MB. It doesn’t need to show your face. Your Facebook, Instagram or Strava profile photo is fine. It may appear with your author credit.</p>${[['instagram','Instagram','https://www.instagram.com/yourname/'],['strava','Strava','https://www.strava.com/athletes/… or https://strava.app.link/…'],['facebook','Facebook','https://www.facebook.com/yourname'],['website','Website','https://']].map(([key,label,placeholder])=>`<label>${label}<input name="${key}" type="url" maxlength="${fields[key]}" placeholder="${placeholder}"></label>`).join('')}</details>
+ <div class="friend-send-section"><details class="friend-extra"><summary>How your story and files are used</summary><p id="friend-submission-rules" class="contact-privacy">${submissionRules}</p><p class="contact-privacy">Use photos you have permission to share. Check that any GPX, map or activity link doesn’t reveal private locations.</p><p id="friend-advertising-rule" class="contact-privacy">Advertising for companies, products or services requires a separate agreement. Contact <a href="mailto:runograph01@gmail.com">runograph01@gmail.com</a> about collaborations.</p></details>
+ <label class="friend-consent"><input name="acceptedRules" type="checkbox" value="yes" required aria-describedby="friend-submission-rules friend-advertising-rule"><span>I agree to the author credit and submission rules.</span></label>
+ <fieldset class="friend-quick-check"><legend>Quick check</legend><div class="friend-check-row"><p id="friend-challenge-question" aria-live="polite"></p><label class="friend-check-answer" for="friend-challenge-answer">Your answer<input id="friend-challenge-answer" name="quickAnswer" type="number" step="1" inputmode="numeric" required disabled aria-describedby="friend-challenge-question"></label></div><button type="button" class="friend-text-button" id="friend-challenge-retry" hidden>Reload quick check</button></fieldset>
+ <div class="friend-step-actions"><button type="button" class="friend-text-button" data-open-step="2">Back</button><button class="button button-green" id="test-friend-form" type="submit" disabled>Send your story <span aria-hidden="true">→</span></button></div><p class="contact-status" id="friend-test-status" role="status"></p>
+ </div></div></details>
+ <p class="friend-form-note">Open or close any step. Your answers stay here while you fill it in.</p><p class="friend-form-privacy"><a href="${url('/privacy/')}">How we use your submission</a></p><noscript><p>Enable JavaScript to send your story and attachments.</p></noscript></form></div>`;
+ write(shareStoryPath,shell('en',shareStoryPath.slice(1),'Share your running story','Share a running route, photos and your experience. Runograph reviews your submission and creates a Stories by Friends article credited to you.',`<section class="section story-intake">${intro}${form}</section>`,{noindex:false}));
 }
-
-export function shareStoryCta(url) {
- return `<section id="share-a-run" class="section share-story-section" aria-labelledby="share-a-run-title"><div class="share-story-panel"><div><div class="eyebrow">Stories by Friends</div><h2 id="share-a-run-title">Got a route worth sharing?</h2><p>Tell about a run you loved and share the route and a few photos.</p></div><a class="button button-green" href="${url(shareStoryPath)}">Share your Story</a></div></section>`;
-}
-
-export function renderShareStory({url, write, shell}) {
- const form = `<section class="section about-contact"><div class="about-contact-inner">
- <form id="friend-story-form" class="contact-form" method="post" data-share-story-endpoint="${esc(shareStoryEndpoint)}" data-clarity-mask="true">
- <label>First name <input name="firstName" autocomplete="given-name" maxlength="${fields.firstName}" required></label>
- <label>Last name <input name="lastName" autocomplete="family-name" maxlength="${fields.lastName}" required></label>
- <div class="friend-field"><label for="friend-email">Your email <input id="friend-email" name="email" type="email" autocomplete="email" maxlength="${fields.email}" aria-describedby="friend-email-privacy" required></label><small id="friend-email-privacy" class="friend-field-note">Your email stays private and is used to contact you about your submission.</small></div>
- <label>Destination (place and country) <input name="destination" maxlength="${fields.destination}" required></label>
- <p id="friend-writing-help" class="friend-writing-help">No need for polished writing or perfect grammar. Notes and bullet points are welcome; just get your ideas across. Runograph will take care of the wording and grammar.</p>
- <label>Tell us about your run <textarea aria-describedby="friend-writing-help friend-route-description-help" name="story" rows="7" maxlength="${fields.story}" required placeholder="What made this run worth sharing? Funny, awkward and unexpectedly lovely moments are welcome too. No GPX? You can include a public Strava activity link here."></textarea></label>
- <label>Route tips <textarea aria-describedby="friend-writing-help" name="route" rows="4" maxlength="${fields.route}" required placeholder="Distance, surface, hills, safety or the best time to run"></textarea></label>
- <label>Know any local running clubs? (optional) <textarea aria-describedby="friend-writing-help" name="clubs" rows="3" maxlength="${fields.clubs}" placeholder="Club names, when they meet, whether runs are free, and any useful links"></textarea></label>
- <div class="friend-field"><label for="friend-photos">Route photos (${minPhotos}–${maxPhotos}, up to 8 MB each) <input id="friend-photos" name="photos" type="file" multiple accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-photo-help" required></label><small id="friend-photo-help" class="friend-field-note">Choose mainly landscape photos showing the route, surface and surroundings. A selfie or two is welcome too, preferably in landscape format.</small><label class="friend-photo-choice"><input id="friend-no-photos" name="noPhotos" type="checkbox" value="yes" style="display:inline-block;width:auto;margin:0 .5em 0 0;vertical-align:middle">I don’t have photos. Please find photos of this route.</label><small class="friend-field-note">Runograph will find photos of your route that can be used with permission before publishing.</small></div>
- <div class="friend-field"><label for="friend-profile-photo">Profile photo (optional, up to 8 MB) <input id="friend-profile-photo" name="profilePhoto" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="friend-profile-help"></label><small id="friend-profile-help" class="friend-field-note">Add a photo of yourself; it doesn’t have to show your face. A Facebook, Instagram or Strava profile photo usually works well. It may appear beside your name if your story is published. This photo is separate from your route photos.</small></div>
- <fieldset aria-describedby="friend-route-help">
- <legend>How will you share your route? (required)</legend>
- <p class="contact-privacy" id="friend-route-help">The easiest option is to upload a GPX file. Runograph will use it to create a map under the Runograph name if your story is published. If you already have a Google My Maps map, allow anyone with the link to view it and paste its sharing link below.</p>
- ${renderRouteUploadHelp(url)}
- <label><input type="radio" name="routeSource" value="map" required style="display:inline-block;width:auto;margin:0 .5em 0 0">Share a Google My Maps link</label>
- <label><input type="radio" name="routeSource" value="gpx" style="display:inline-block;width:auto;margin:0 .5em 0 0">Upload a GPX file</label>
- <label><input type="radio" name="routeSource" value="description" style="display:inline-block;width:auto;margin:0 .5em 0 0">I don’t have a GPX file or a My Maps map</label>
- <p class="contact-privacy" id="friend-route-description-help">No GPX or map? Add a public Strava activity link in “Tell us about your run”, or describe the roads, paths and landmarks you passed. Runograph will try to reconstruct your route as accurately as possible from the information available. The route may be approximate.</p>
- <label>Google My Maps sharing link <input name="map" type="url" maxlength="${fields.map}" placeholder="https://www.google.com/maps/d/…"></label>
- <label>GPX file (up to 8 MB) <input name="gpx" type="file" accept=".gpx,application/gpx+xml"></label>
- <details class="contact-notice"><summary>Hide the exact start and finish of a loop (optional)</summary>
- <p>If the run started or ended at a private address, trim those access stretches first. Keep the public loop and move the GPX’s start and finish to a public point on it. You can ask AI to help and check the result on a map before sharing.</p>
- <blockquote>Keep the full public loop in this GPX. Trim any private approach and return stretches. Reorder the points so the loop starts and ends at a different public point on the recorded route. Remove timestamps and start or finish markers. Export a new GPX. If the remaining points can’t form a closed loop along the recorded route, flag the gap and leave it open.</blockquote>
- </details>
- </fieldset>
- <fieldset><legend>Links for your author credit (optional)</legend>
- <label>Instagram profile <input name="instagram" type="url" maxlength="${fields.instagram}" placeholder="https://www.instagram.com/yourname/"></label>
- <label>Strava profile <input name="strava" type="url" maxlength="${fields.strava}" placeholder="https://www.strava.com/athletes/… or https://strava.app.link/…"></label>
- <label>Facebook profile <input name="facebook" type="url" maxlength="${fields.facebook}" placeholder="https://www.facebook.com/yourname"></label>
- <label>Personal website <input name="website" type="url" maxlength="${fields.website}" placeholder="https://"></label>
- </fieldset>
- <fieldset aria-describedby="friend-ratings-help"><legend>Rate the run (1–10)</legend>
- <p class="contact-privacy" id="friend-ratings-help">Use a 10-point scale, where 1 is the lowest score and 10 is the highest. Add a short explanation for each of the four scores.</p>
- ${Object.entries(ratingFields).map(([key,label])=>`<div class="friend-rating"><label>${label} <input name="rating-${key}" type="number" min="1" max="10" step="1" inputmode="numeric" style="max-width:6rem" required></label><label>${label} explanation <input name="rating-${key}-explanation" maxlength="${maxRatingExplanation}" required pattern=".*\\S.*"></label></div>`).join('')}
- </fieldset>
- <p class="contact-privacy">Use photos you have permission to share. Check that any GPX file, map or activity link you share doesn’t reveal private locations.</p>
- <p class="contact-privacy" id="friend-submission-rules">${submissionRules}</p>
- <p class="contact-privacy" id="friend-advertising-rule">Advertising for companies, products or services requires a separate agreement. Contact <a href="mailto:runograph01@gmail.com">runograph01@gmail.com</a> about collaborations.</p>
- <label><input name="acceptedRules" type="checkbox" value="yes" required aria-describedby="friend-submission-rules friend-advertising-rule" style="display:inline-block;width:auto;margin:0 .5em 0 0;vertical-align:middle">I agree to the author credit and advertising rules.</label>
-  <fieldset class="friend-quick-check"><legend>Quick check</legend><p id="friend-challenge-question" class="contact-privacy" aria-live="polite"></p><label for="friend-challenge-answer">Your answer <input id="friend-challenge-answer" name="quickAnswer" type="number" step="1" inputmode="numeric" required disabled aria-describedby="friend-challenge-question"></label><button type="button" class="button" id="friend-challenge-retry" hidden>Reload quick check</button></fieldset>
- <button class="button button-green" id="test-friend-form" type="submit" disabled>Send your story</button><p class="contact-status" id="friend-test-status" role="status"></p><p class="contact-privacy"><a href="${url('/privacy/')}">How we use your submission</a></p><noscript><p>Enable JavaScript to send your story and attachments.</p></noscript>
- </form></div></section>
- <script>
- const friendForm = document.getElementById('friend-story-form');
- function updateRouteFields() {
-  const choice = friendForm.elements.routeSource.value;
-  friendForm.elements.map.required = choice === 'map';
-  friendForm.elements.gpx.required = choice === 'gpx';
-  friendForm.elements.map.disabled = choice !== 'map';
-  friendForm.elements.gpx.disabled = choice !== 'gpx';
- }
- friendForm.elements.routeSource.forEach(input => input.addEventListener('change', updateRouteFields));
- updateRouteFields();
- function updatePhotoValidity() {
-  const photos = friendForm.elements.photos;
-  const count = photos.files.length;
-  const noPhotos = friendForm.elements.noPhotos.checked;
-  photos.required = !noPhotos;
-  photos.disabled = noPhotos;
-  photos.setCustomValidity(!noPhotos && (count < ${minPhotos} || count > ${maxPhotos}) ? 'Choose ${minPhotos} to ${maxPhotos} route photos, or select “I don’t have photos”.' : '');
- }
- const tips = friendForm.elements.route;
- const updateRouteTips = () => tips.setCustomValidity(tips.value.trim() ? '' : 'Add your route tips.');
- tips.addEventListener('input', updateRouteTips);
- friendForm.elements.photos.addEventListener('change', updatePhotoValidity);
- friendForm.elements.noPhotos.addEventListener('change', updatePhotoValidity);
- friendForm.elements.noPhotos.addEventListener('input', updatePhotoValidity);
- friendForm.addEventListener('reset', () => queueMicrotask(() => {
-  updateRouteFields();
-  updatePhotoValidity();
-  updateRouteTips();
- }));
- updatePhotoValidity();
- </script>`;
- write(shareStoryPath, shell('en',shareStoryPath.slice(1),'Share your running story','Share a running route, photos and your experience. Runograph reviews your submission and creates a Stories by Friends article credited to you.',
-  `<section class="section page-heading"><div class="eyebrow">Stories by Friends</div><h1>Share your running story</h1><p class="share-story-intro">Share your running route, experience and photos. Runograph will use your input to create an article credited to you, which we’ll review before publishing.</p></section>${form}`, {noindex:false}));
-}
-

@@ -116,6 +116,7 @@ await import('./check-latest-stories.mjs');
 await import('./check-guest-authors.mjs');
 await import('./check-seo-improvements.mjs');
 await import('./check-submission-analytics.mjs');
+await import('./check-story-form.mjs');
 
 await import('./check-article-gallery.mjs');
 await import('./check-responsive-images.mjs');

@@ -121,10 +121,33 @@
  });
  form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (uploading || !challenge || !form.reportValidity()) return;
+  if (uploading || !challenge || !(window.runographStorySteps?.validate?.() ?? form.reportValidity())) return;
   const source = new FormData(form);
   source.delete('quickAnswer');
   const story = Object.fromEntries([...source].filter(([,value])=>typeof value==='string'));
+  // The existing intake service stores a short explicit absence marker for optional notes.
+  for (const name of ['experience','safety','views','surface']) {
+   const field='rating-'+name+'-explanation';
+   if (!String(story[field]??'').trim()) story[field]='Not provided.';
+  }
+  if (story.routeSource === 'link') {
+   const link=String(story.routeLink??'').trim();let target;
+   try { target=new URL(link); } catch { /* Show the route field below. */ }
+   const secure=target?.protocol==='https:'&&!target.username&&!target.password&&!target.port;
+   const map=secure&&/^(?:www\.)?google\.com$/.test(target.hostname)&&/^\/maps\/d\/(?:u\/\d+\/)?(?:edit|viewer|embed)\/?$/.test(target.pathname)&&/^[\w-]+$/.test(target.searchParams.get('mid')||'');
+   const activity=secure&&((/^(?:www\.)?strava\.com$/.test(target.hostname)&&/^\/(?:activities|routes)\/\d+\/?$/.test(target.pathname))||(target.hostname==='strava.app.link'&&/^\/[\w-]+\/?$/.test(target.pathname)));
+   if (!map&&!activity) {
+    status.textContent='Add a public Strava activity or route link, or a Google My Maps sharing link.';
+    window.runographStorySteps?.open?.(2);return;
+   }
+   story.routeSource=map?'map':'description';story.map=map?link:'';
+   if (activity) {
+    const body=String(story.story??'')+'\n\nPublic Strava route/activity: '+link;
+    if (body.length>12000) {status.textContent='Please shorten your story slightly to leave room for the activity link.';window.runographStorySteps?.open?.(1);return;}
+    story.story=body;
+   }
+  }
+  delete story.routeLink;delete story.photoChoice;
   story.noPhotos = source.get('noPhotos') === 'yes' ? 'yes' : '';
   if (story.routeSource !== 'map') story.map = '';
   const uploads = story.noPhotos === 'yes' ? [] : source.getAll('photos').filter(file=>file?.size).map(file=>({file,kind:'photo'}));
