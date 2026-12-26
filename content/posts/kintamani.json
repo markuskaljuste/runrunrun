@@ -10,7 +10,7 @@
     "Kintamani",
     "Lake Batur"
   ],
-  "image": "/assets/uploads/kintamani/mount-batur-ridge-cover.webp",
+  "image": "/assets/uploads/kintamani/lake-and-mountains-cover.webp",
   "coverFit": "cover",
   "routeMap": {
     "enabled": true,
@@ -45,11 +45,11 @@
       "terrain": "Mostly good asphalt on shared roads. Expect rolling sections, tight bends and a long descent from the ridge towards Lake Batur.",
       "keepInMind": "Start early before traffic builds, even on the upper roads. Watch blind bends, take the descent steadily and carry water and cash for the return ride."
     },
-    "imageAlt": "Mount Batur viewed from a road on the Kintamani ridge, with a tall tree and roadside barrier in the foreground",
-    "imageCaption": "Mount Batur from the road along the Kintamani ridge.",
+    "imageAlt": "Mountains and Lake Batur beneath an orange and blue sky, seen from Kintamani",
+    "imageCaption": "Mountains and Lake Batur from Kintamani.",
     "seoTitle": "Running in Kintamani, Bali: Lake Batur routes & GPX | Runograph",
     "seoDescription": "Running in Kintamani, Bali: a 10 km descent to Batur Natural Hot Spring, photos, elevation profiles and GPX, plus a planned 28 km Mount Batur loop.",
-    "socialImage": "/assets/uploads/kintamani/mount-batur-ridge-cover.webp",
+    "socialImage": "/assets/uploads/kintamani/lake-and-mountains-cover.webp",
     "routeChoices": [
       {
         "layerId": "lakeside-run",
