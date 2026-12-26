@@ -14,6 +14,7 @@ await import('./check-cms.mjs');
 await import('./check-story-summary.mjs');
 await import('./check-route-privacy.mjs');
 await import('./check-maps.mjs');
+await import('./check-elevation-profiles.mjs');
 await import('./check-newsletter.mjs');
 await import('./check-comments.mjs');
 if(process.env.CHECK_PUBLIC_SEARCH==='1')await import('./check-search.mjs');

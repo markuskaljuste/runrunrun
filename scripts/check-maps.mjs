@@ -73,15 +73,16 @@ for(const post of data.posts){
 if(launch){assert(!home.includes('data-story-map'));assert(!home.includes('data-google-story-map'));assert(!existsSync(resolve(root,'dist/assets/maps')));}
 
 function el(extra={}){return {hidden:false,disabled:false,textContent:'',dataset:{},listeners:{},setAttribute(k,v){this[k]=v;},addEventListener(k,fn){this.listeners[k]=fn;},...extra};}
-async function exercise(failInitially=false){
+async function exercise(failInitially=false,withEndpoints=false){
  const button=el({hidden:true}),status=el(),canvas=el(),controls=['all','personal','seafront','gentler-run'].map(id=>el({dataset:{mapLayer:id}}));
  const tools=el({hidden:true,querySelectorAll:()=>controls}),rootElement=el({dataset:{mapUrl:'/assets/maps/barcelona.json',mapAssets:'/assets/vendor/leaflet/'},querySelector:s=>({'[data-retry-map]':button,'.map-status':status,'.map-canvas':canvas,'.map-tools':tools})[s]});
- let fetches=0,tileCalls=0,fitCalls=0,fail=failInitially;const layerSet=new Set(),tileEvents={};
+ let fetches=0,tileCalls=0,fitCalls=0,markerCalls=0,fail=failInitially;const layerSet=new Set(),tileEvents={};
  const map={hasLayer:l=>layerSet.has(l),removeLayer:l=>layerSet.delete(l),fitBounds(){fitCalls++;},remove(){}};
- const fakeL={map:(_,options)=>{assert.equal(options.scrollWheelZoom,false);return map;},tileLayer:(url,options)=>{tileCalls++;assert.equal(url,'https://tile.openstreetmap.org/{z}/{x}/{y}.png');assert.equal(options.referrerPolicy,'strict-origin-when-cross-origin');assert(options.attribution.includes('OpenStreetMap'));return {addTo(){return this;},on(k,fn){tileEvents[k]=fn;return this;}};},polyline:(path,options)=>{assert(Array.isArray(path));assert.equal(options.weight,5);return {path};},featureGroup:paths=>({addTo(){layerSet.add(this);return this;},getBounds:()=>({paths})}),latLngBounds:()=>({extend(){return this;},isValid:()=>true})};
+ const fakeL={map:(_,options)=>{assert.equal(options.scrollWheelZoom,false);return map;},tileLayer:(url,options)=>{tileCalls++;assert.equal(url,'https://tile.openstreetmap.org/{z}/{x}/{y}.png');assert.equal(options.referrerPolicy,'strict-origin-when-cross-origin');assert(options.attribution.includes('OpenStreetMap'));return {addTo(){return this;},on(k,fn){tileEvents[k]=fn;return this;}};},circleMarker:(point,options)=>{markerCalls++;assert.equal(point.length,2);assert.equal(options.radius,7);return {bindTooltip(label,options){assert(['Start','Finish','Start / finish'].includes(label));assert(options.permanent);return this;}};},polyline:(path,options)=>{assert(Array.isArray(path));assert.equal(options.weight,5);return {path};},featureGroup:paths=>({addTo(){layerSet.add(this);return this;},getBounds:()=>({paths})}),latLngBounds:()=>({extend(){return this;},isValid:()=>true})};
  const saved={document:globalThis.document,fetch:globalThis.fetch,L:globalThis.L};
  try{
-  globalThis.document={querySelectorAll:()=>[rootElement]};globalThis.L=fakeL;globalThis.fetch=async()=>{fetches++;return {ok:!fail,json:async()=>barcelona};};
+  const routeData=structuredClone(barcelona);if(withEndpoints)for(const layer of routeData.layers)if(layer.kind==='personal')layer.showEndpoints=true;
+  globalThis.document={querySelectorAll:()=>[rootElement]};globalThis.L=fakeL;globalThis.fetch=async()=>{fetches++;return {ok:!fail,json:async()=>routeData};};
   const ready=setupStoryMaps();assert.equal(fetches,1,'The map must start without a click.');assert.equal(canvas.hidden,false);assert.equal(canvas['aria-busy'],'true');
   await setupStoryMaps();assert.equal(fetches,1,'Repeated setup must not create another map.');
   await ready;
@@ -90,6 +91,7 @@ async function exercise(failInitially=false){
    fail=false;await button.listeners.click();assert.equal(fetches,2,'Retry must request the route again.');
   }
   assert.equal(tileCalls,1);assert.equal(canvas.hidden,false);assert.equal(canvas['aria-busy'],'false');assert.equal(button.hidden,true);assert.equal(layerSet.size,3);
+  assert.equal(markerCalls>0,withEndpoints,'Markers must be created only for routes that request them.');
   controls[3].listeners.click();assert.equal(layerSet.size,1);assert.equal(controls[3]['aria-pressed'],'true');
   controls[2].listeners.click();assert.equal(layerSet.size,1);assert.equal(controls[2]['aria-pressed'],'true');
   controls[0].listeners.click();assert.equal(layerSet.size,3);assert.equal(fitCalls,4);
@@ -97,5 +99,5 @@ async function exercise(failInitially=false){
   tileEvents.tileerror();assert(status.textContent.includes('tiles'));assert.equal(layerSet.size,3);
  }finally{for(const [key,value] of Object.entries(saved))if(value===undefined)delete globalThis[key];else globalThis[key]=value;}
 }
-await exercise();await exercise(true);
-console.log('Passed maps: full route lines without endpoint markers or sensor fields, separate sourced seafront guide, validated public Google embeds, automatic maps with three selectable routes, layer switching, base paths, retry states and launch isolation.');
+await exercise();await exercise(true);await exercise(false,true);
+console.log('Passed maps: full route lines, opt-in endpoint markers, separate sourced seafront guide, validated public Google embeds, selectable route groups, layer switching, base paths, retry states and launch isolation.');
