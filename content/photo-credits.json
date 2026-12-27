@@ -586,5 +586,38 @@
     "labelEn": "Street view of Belgrade Waterfront, 6 November 2026 (resized and converted to WebP)",
     "labelEt": "Belgrade Waterfronti tänavavaade, 6. november 2026 (vähendatud ja WebP-vormingus)",
     "scope": "story"
+  },
+  {
+    "slug": "tallinn-reidi-promenade",
+    "path": "/assets/uploads/tallinn/reidi-promenade-2020.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reidi_teet_Street_and_Promenade-20200906.jpg",
+    "author": "Teet Koitjärv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "labelEn": "Reidi tee and promenade, 6 September 2020 (resized and converted to WebP; image available under CC BY-SA 4.0)",
+    "labelEt": "Reidi tee ja promenaad, 6. september 2020 (vähendatud ja WebP-vormingus; pilt CC BY-SA 4.0 litsentsiga)",
+    "scope": "story"
+  },
+  {
+    "slug": "tallinn-kalaranna-road",
+    "path": "/assets/uploads/tallinn/kalaranna-road-2016.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rebuilt_Noblessner_Shipyard_Railway_Viaduct_Kalaranna_tn_Tallinn_2_July_2016.jpg",
+    "author": "Pjotr Mahhonin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "labelEn": "Kalaranna tee, 2 July 2016 (resized and converted to WebP; image available under CC BY-SA 4.0)",
+    "labelEt": "Kalaranna tee, 2. juuli 2016 (vähendatud ja WebP-vormingus; pilt CC BY-SA 4.0 litsentsiga)",
+    "scope": "story"
+  },
+  {
+    "slug": "tallinn-pirita-kabeli-trail",
+    "path": "/assets/uploads/tallinn/pirita-kabeli-trail-2020.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kabeli_ringi_j%C3%B5ulinnak.jpg",
+    "author": "HAEST178",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "labelEn": "Pirita trail and Kabeli ring outdoor gym, April 2020 (converted to WebP; image available under CC BY-SA 4.0)",
+    "labelEt": "Pirita terviserada ja Kabeli ringi jõulinnak, aprill 2020 (WebP-vormingus; pilt CC BY-SA 4.0 litsentsiga)",
+    "scope": "story"
   }
 ]
