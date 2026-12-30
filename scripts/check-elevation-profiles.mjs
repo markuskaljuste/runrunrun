@@ -12,6 +12,7 @@ const series=elevationSeries(xml([100,200,75]));
 assert.equal(series.samples[0][0],0);assert(series.distanceKm>0.16&&series.distanceKm<0.18);assert.equal(series.samples.at(-1)[1],75);
 assert.equal(elevationSeries(xml([100,100])).samples[1][1],100);
 assert.throws(()=>elevationSeries(xml([100,200]).replace('</trkseg>','<time>2026-12-26</time></trkseg>')));
+assert.throws(()=>elevationSeries(xml([100,200]).replaceAll(/<ele>[^<]+<\/ele>/g,'')),'A coordinate-only route must not receive invented elevation data.');
 const klcc=validateMapData(JSON.parse(readFileSync(resolve(root,'public/assets/maps/kuala-lumpur-klcc-park.json'),'utf8'))),klccLayer=klcc.layers[0];
 const klccXml=readFileSync(resolve(root,'public','.'+klccLayer.routeFile),'utf8'),wholeSession=elevationSeries(klccXml),oneLap=elevationSeries(klccXml,klccLayer.profileLap);
 assert(wholeSession.distanceKm>8.5&&wholeSession.distanceKm<8.8);

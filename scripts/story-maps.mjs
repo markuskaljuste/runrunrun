@@ -29,4 +29,4 @@ function legendStats(layer){
 }
 function legendNote(layers){return layers.some(l=>l.ascentM!=null)?'<p class="map-metrics-note">Distances include any return leg. Elevation gain is estimated from GPX.</p>':'';}
 
-function googleLegend(layers,post,url){return layers.length?`<ul class="google-map-legend" aria-label="Route colors">${layers.map(layer=>`<li><span class="route-color-swatch" style="background:${esc(layer.color)}" aria-hidden="true"></span><span class="map-route-details">${esc(layer.label)}${legendStats(layer)}${renderRouteDownload(post,layer,url)}</span></li>`).join('')}</ul>${legendNote(layers)}`:'';}
+function googleLegend(layers,post,url){return layers.length?`<ul class="google-map-legend" aria-label="Route colors">${layers.map(layer=>`<li><span class="route-color-swatch" style="background:${esc(layer.color)}" aria-hidden="true"></span><span class="map-route-details">${esc(layer.label)}${legendStats(layer)}${renderRouteDownload(post,layer,url)}${layer.kind==='guide'&&layer.routeFile?`<small><a href="${esc(layer.sourceUrl)}">${esc(layer.sourceLabel)}</a></small>`:''}</span></li>`).join('')}</ul>${legendNote(layers)}`:'';}

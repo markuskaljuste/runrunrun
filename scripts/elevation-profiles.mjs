@@ -7,6 +7,7 @@ import {metres} from './map-privacy.mjs';
 export function elevationSeries(xml,lap){
  validateSanitizedGpx(xml);
  let points=[...xml.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)"><ele>([^<]+)<\/ele><\/trkpt>/g)].map(p=>[Number(p[1]),Number(p[2]),Number(p[3])]);
+ if(points.length!==validateSanitizedGpx(xml))throw Error('Elevation profiles require elevation at every route point.');
  if(lap!=null){
   if(!Number.isInteger(lap.startPoint)||!Number.isInteger(lap.endPoint)||lap.startPoint<0||lap.endPoint<=lap.startPoint||lap.endPoint>=points.length)throw Error('Choose a complete lap within the prepared GPX.');
   points=points.slice(lap.startPoint,lap.endPoint+1);

@@ -23,7 +23,7 @@ for(const post of data.posts.filter(p=>p.status==='published')){
   const map=JSON.parse(readFileSync(resolve(root,'public/assets/maps',post.routeMap.mapId+'.json'),'utf8'));
   assert(html.indexOf('class="route-choices"')<html.indexOf('class="article-image'),post.slug);
   assert.equal((html.match(/class="route-choice"/g)||[]).length,map.layers.length,post.slug);
-  const downloads=post.routeMap.downloadsEnabled===false?0:map.layers.filter(l=>l.kind==='personal'&&l.routeFile).length;
+  const downloads=post.routeMap.downloadsEnabled===false?0:map.layers.filter(l=>l.routeFile).length;
   assert.equal((html.match(/class="route-choice-download"/g)||[]).length,downloads,post.slug);
   assert.equal((html.match(/id="route-choices-title"/g)||[]).length,1);
   assert(html.includes('id="route-map"'));

@@ -36,12 +36,19 @@ for(const folder of ['public','dist']){
  }
 }
 for(const file of files(resolve(root,'public/assets/routes'))){const xml=readFileSync(file,'utf8');assert(validateSanitizedGpx(xml)>2);for(const extra of ['<time>2024-02-18T07:31:10Z</time>','<extensions><hr>160</hr></extensions>','<speed>4</speed>','<wpt lat="1" lon="2"/>','<metadata/>'])assert.throws(()=>validateSanitizedGpx(xml.replace('</trkseg>',extra+'</trkseg>')));}
+const coastal=JSON.parse(readFileSync(resolve(root,'public/assets/maps/canggu.json'),'utf8')).layers.find(l=>l.id==='coastal-finns');
+assert.equal(coastal.kind,'guide');
+const coastalXml=readFileSync(resolve(root,'public','.'+coastal.routeFile),'utf8');
+assert(!coastalXml.includes('<ele>'),'Do not invent elevations for a map-based coastal route.');
+const coastalPost={routeMap:{enabled:true,downloadsEnabled:true}};
+assert(renderRouteDownload(coastalPost,coastal,p=>p).includes(coastal.routeFile),'A prepared map-based route can be downloaded.');
+assert.equal(renderRouteDownload(coastalPost,{kind:'guide'},p=>p),'','A guide without a prepared file has no download.');
 for(const post of data.posts.filter(p=>p.status==='published'&&p.routeMap?.enabled)){
  const layers=JSON.parse(readFileSync(resolve(root,'public/assets/maps',post.routeMap.mapId+'.json'),'utf8')).layers;
  const map=renderStoryMap(post,p=>p);
  for(const layer of layers){
   const markup=renderRouteDownload(post,layer,p=>p);
-  if(layer.kind==='guide'){assert.equal(markup,'');continue;}
+  if(!layer.routeFile){assert.equal(markup,'');continue;}
   assert(markup.includes('download>'));assert(map.includes(markup));assert(!markup.includes('application/gpx'));
   assert.equal(renderRouteDownload({...post,routeMap:{...post.routeMap,downloadsEnabled:false}},layer,p=>p),'');
   assert(renderRouteDownload(post,layer,p=>'/preview'+p).includes('href="/preview'+layer.routeFile+'"'));
@@ -51,7 +58,7 @@ for(const post of data.posts.filter(p=>p.status==='published'&&p.routeMap?.enabl
  const home=readFileSync(resolve(root,'dist/index.html'),'utf8');if(!home.includes('data-publication="coming-soon"')){
   const page=readFileSync(resolve(root,'dist/journal',post.slug,'index.html'),'utf8');assert(!page.includes('class="route-downloads"'));
   assert(page.indexOf('class="map-route-download"')<page.indexOf('class="destination-rating"'));
-  assert.equal((page.match(/class="map-route-download"/g)??[]).length,layers.filter(l=>l.kind==='personal'&&l.routeFile).length);
+  assert.equal((page.match(/class="map-route-download"/g)??[]).length,layers.filter(l=>l.routeFile).length);
  }
 }
-console.log('Passed route privacy: prepared coordinate/elevation-only GPX downloads inside map legends; disabled downloads, guide exclusion, base paths and rejection of timestamps, sensors and original exports.');
+console.log('Passed route privacy: prepared GPX downloads for recorded and sourced map routes; optional real elevations, disabled downloads, base paths and rejection of timestamps, sensors and original exports.');
