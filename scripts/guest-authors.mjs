@@ -30,5 +30,6 @@ export function guestStructuredData(post,data,{lang='en',fields=post.en,base=''}
  const absolute=value=>/^https:\/\//.test(value)?safeUrl(value):origin+base+value;
  const authorUrl=a.profilePage?absolute(a.profilePage):a.website||a.instagram;
  const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:fields.title,description:fields.excerpt,image:absolute(post.image),datePublished:post.publishedAt||post.date,inLanguage:lang,mainEntityOfPage:origin+base+languagePath(lang,'journal/'+post.slug+'/'),author:{'@type':'Person',name:a.name,image:absolute(a.image),...(authorUrl?{url:authorUrl}:{}),sameAs:[a.instagram,a.strava,a.website].filter(Boolean)},publisher:{'@type':'Organization',name:data.site.brand,url:origin}};
+ if(fields.translatedAt){schema.dateModified=fields.translatedAt;schema.isBasedOn=origin+base+languagePath('en','journal/'+post.slug+'/');}
  return `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
 }

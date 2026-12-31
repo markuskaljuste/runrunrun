@@ -61,5 +61,38 @@
         "description": "Rolling countryside roads, a flatter middle section and an uphill return. Keep some energy for the climb back to Mombaruzzo."
       }
     ]
-  }
+  },
+  "translations": [
+    {
+      "title": "Mombaruzzo: campi e tartufi",
+      "excerpt": "Un lungo ad anello di 32,8 km tra le dolci colline del Monferrato, con un tratto centrale più pianeggiante, il ritorno in salita e una pasta al tartufo memorabile.",
+      "seoTitle": "Correre a Mombaruzzo: giro di 32,8 km e GPX | Runograph",
+      "imageAlt": "Foto dei cartelli di Mombaruzzo e San Rocco e di una strada di campagna ondulata",
+      "imageCaption": "Strade tranquille e cartelli dei paesi durante il mio lungo intorno a Mombaruzzo.",
+      "practicalSummary": {
+        "goodFor": "Un lungo tranquillo in campagna tra colline ondulate.",
+        "terrain": "Soprattutto asfalto, con un tratto centrale più pianeggiante e il ritorno in salita.",
+        "keepInMind": "Conserva energie per risalire a Mombaruzzo e fai attenzione sulle strade più grandi."
+      },
+      "routeChoices": [
+        {
+          "layerId": "personal",
+          "title": "Lungo a Mombaruzzo",
+          "description": "Strade di campagna ondulate, un tratto centrale più pianeggiante e il ritorno in salita. Conserva energie per risalire a Mombaruzzo."
+        }
+      ],
+      "ratingNotes": [
+        "Le strade più tranquille erano piacevoli, ma quelle più grandi e lo spazio limitato in alcuni punti richiedevano attenzione.",
+        "Campi, colline dolci e piccoli paesi offrivano un ambiente più tranquillo rispetto ai panorami spettacolari del Chianti.",
+        "Prevalentemente asfalto, con qualche rattoppo e tratti più sconnessi sulle strade di campagna.",
+        "Un lungo molto piacevole, nella quiete della campagna."
+      ],
+      "body": "Dopo le salite ripide e il caldo del [mio lungo in Toscana](/journal/tuscany-chianti/), Mombaruzzo mi è sembrata un'opzione più dolce per un giro lungo. Salite e discese non mancavano, ma il paesaggio si lasciava attraversare con più facilità. Per i lettori estoni, le colline mi ricordavano un po' Otepää: soprattutto dolci saliscendi, con qualche tratto più ripido se lo si va a cercare.\n\nMombaruzzo si trova nel Monferrato piemontese, a sud-ovest di Milano. [In auto dista circa un'ora e mezza da Milano](https://www.rome2rio.com/s/Mombaruzzo/Milan), a seconda del punto di partenza e del traffico. L'ambiente era molto più tranquillo: campi ai lati della strada, piccoli paesi e un'aria che mi sembrava fresca.\n\n![Mombaruzzo sopra campi e vigneti nel verde del Monferrato](/assets/places/mombaruzzo.jpg \"Mombaruzzo e la campagna circostante. Foto: [Alessandro Vecchi](https://commons.wikimedia.org/wiki/File:Mombaruzzo_panorama.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).\")\n\n## Il giro ad anello\n\nIl giro di 32,8 km aveva circa 350 m di dislivello positivo. Passa da Bruno e dalla zona di Carentino verso Cantalupo, poi rientra attraverso Borgoratto Alessandrino e Gamalero.\n\nI primi chilometri scendono verso Bruno, seguiti da una salita ben percepibile vicino a Carentino, intorno al km 7–8. Il tratto pianeggiante più lungo è circa tra il km 12 e il km 20, verso Cantalupo e attraverso Borgoratto. Dopo Gamalero la strada ricomincia gradualmente a salire. Conviene tenere un po' di energie per l'ultima salita a Mombaruzzo, dove il percorso passa da circa 160 a 300 m di quota.\n\n![Profilo altimetrico del giro di Mombaruzzo di 32,8 km, con indicazioni approssimative di Bruno, della zona di Carentino, Borgoratto, Gamalero e del ritorno a Mombaruzzo](/assets/uploads/mombaruzzo-cantalupo/elevation-profile.svg \"32,8 km per l'intero giro e circa 350 m di dislivello positivo. Le posizioni dei luoghi sono indicative; le piccole oscillazioni di quota sono smussate.\")\n\n## Strade tranquille, con qualche tratto più trafficato\n\nA Mombaruzzo il traffico era ridotto e, pur correndo a bordo strada, non mi sono sentito particolarmente esposto a pericoli. Mi piacevano la quiete e la sensazione di passare da un paesino all'altro, senza dover continuamente destreggiarmi nel traffico cittadino.\n\nSi corre comunque lungo strade aperte al traffico. Un percorso dedicato lungo un fiume offre una separazione dalle auto diversa, quindi non darei a queste strade lo stesso voto per la sicurezza. Il giro comprende anche una strada più grande dalla parte di Gamalero, dove serviva più attenzione rispetto alle stradine tranquille. Curve e margini stretti richiedono prudenza, per quanto pacifico sembri il paesaggio.\n\nPer me l'insieme ha funzionato bene: salite gestibili, campi aperti e abbastanza tratti tranquilli da godermi un lungo. Mi è sembrato decisamente meno faticoso del giro specifico che avevo corso in Toscana.\n\n## E poi, la pasta al tartufo\n\nLa corsa era solo una parte di ciò che mi è piaciuto di Mombaruzzo. Ricordo un piccolo ristorante in paese: la pasta al tartufo era incredibile. Il tartufo fa parte della cultura gastronomica locale: a Mombaruzzo ci sono anche [tartufaie e ricerche organizzate del tartufo](https://www.agriturismobastian.it/farm-holidays-in-monferrato/truffle-hunting-at-mombaruzzo.php).\n\n![Un piatto di pasta ricoperto da abbondanti scaglie di tartufo in un ristorante di Mombaruzzo](/assets/uploads/mombaruzzo-cantalupo/truffle-pasta.jpg \"La pasta al tartufo a Mombaruzzo. Un ottimo motivo per dedicare tempo anche al cibo, oltre che alla corsa.\")",
+      "seoDescription": "Un lungo ad anello di 32,8 km tra le dolci colline del Monferrato, con un tratto centrale più pianeggiante, il ritorno in salita e una pasta al tartufo memorabile.",
+      "language": "it",
+      "status": "published",
+      "translationNotice": true,
+      "translatedAt": "2026-12-31"
+    }
+  ]
 }

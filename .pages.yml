@@ -731,6 +731,39 @@
               ]
             },
             {
+              "name": "routeChoices",
+              "label": "Route choices (optional)",
+              "type": "object",
+              "list": {
+                "max": 5,
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{title}"
+                }
+              },
+              "description": "Optional route cards at the start of a story. Layer IDs must match the selected prepared map.",
+              "fields": [
+                {
+                  "name": "layerId",
+                  "type": "string",
+                  "label": "Prepared map layer ID",
+                  "required": true
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "label": "Short route name",
+                  "required": true
+                },
+                {
+                  "name": "description",
+                  "type": "text",
+                  "label": "Who this route suits",
+                  "required": true
+                }
+              ]
+            },
+            {
               "name": "body",
               "label": "Story / Sisu",
               "type": "rich-text",
@@ -770,6 +803,36 @@
               "name": "socialImage",
               "type": "image",
               "label": "Sharing image, optional / Jagamispilt"
+            },
+            {
+              "name": "editorialNote",
+              "label": "Runograph’s notes (optional)",
+              "type": "rich-text",
+              "description": "Editorial additions appear in a separate shaded box after the author’s story."
+            },
+            {
+              "name": "translationNotice",
+              "label": "Show the small translation note",
+              "type": "boolean",
+              "default": false,
+              "description": "Invites local readers to send corrections. Available for Spanish, Italian, French, Greek, Czech, Serbian, Malay and Indonesian."
+            },
+            {
+              "name": "translatedAt",
+              "label": "Translation updated",
+              "type": "date",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "ratingNotes",
+              "label": "Translated rating notes",
+              "type": "text",
+              "list": {
+                "max": 4
+              },
+              "description": "Four notes in order: safety, scenery, running surface, overall experience. Numerical scores stay shared."
             }
           ]
         }

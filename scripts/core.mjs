@@ -187,6 +187,10 @@ function validateTranslations(post){
  for(const entry of translations){
   if(!entry||entry.language==='en'||!languageOptions.some(l=>l[0]===entry.language))throw new Error('Choose a supported translation language.');
   validatePracticalSummary(entry.practicalSummary);
+  if(entry.translationNotice!=null&&typeof entry.translationNotice!=='boolean')throw new Error('Choose whether to show the translation note.');
+  if(entry.translatedAt!=null&&!/^\d{4}-\d{2}-\d{2}$/.test(entry.translatedAt))throw new Error('Use a translation date in YYYY-MM-DD format.');
+  if(entry.ratingNotes!=null&&(!Array.isArray(entry.ratingNotes)||entry.ratingNotes.length!==4||entry.ratingNotes.some(note=>typeof note!=='string'||note.length>400)))throw new Error('Add four short translated rating notes.');
+  if(entry.routeChoices!=null&&(!Array.isArray(entry.routeChoices)||entry.routeChoices.length>5||entry.routeChoices.some(choice=>!choice||!['layerId','title','description'].every(key=>typeof choice[key]==='string'&&choice[key].trim())||!post.en?.routeChoices?.some(original=>original.layerId===choice.layerId))))throw new Error('Translated route cards must use the original map layer IDs.');
   if(seen.has(entry.language))throw new Error('Add each translation language only once.');seen.add(entry.language);
   if(!['draft','published'].includes(entry.status))throw new Error('Choose Draft or Published for each translation.');
   for(const field of ['title','excerpt','body','imageAlt','imageCaption','seoTitle','seoDescription'])if(entry[field]!=null&&typeof entry[field]!=='string')throw new Error('Translation fields must be text.');

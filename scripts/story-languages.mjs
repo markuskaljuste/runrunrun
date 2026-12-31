@@ -1,5 +1,5 @@
 import {languagePath} from '../public/assets/paths.js';
-export {languageOptions,languageLabel,languageLocale,completeStory,translationFields,publishedStoryLanguages,blankTranslation} from '../public/assets/story-languages.js';
+export {languageOptions,languageLabel,languageLocale,languageFlag,completeStory,translationFields,publishedStoryLanguages,blankTranslation} from '../public/assets/story-languages.js';
 import {completeStory,translationFields,publishedStoryLanguages} from '../public/assets/story-languages.js';
 export const storyLanguages=['en'];
 export const storyHasTranslation=(post,lang)=>lang==='en'?completeStory(post.en):publishedStoryLanguages(post).includes(lang);

@@ -162,3 +162,5 @@
 
 /* Keep language links beside card metadata instead of between title and intro. */
 .card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.card-meta>.eyebrow{min-width:0}.card-meta>.story-languages{margin:0;flex-wrap:wrap;gap:6px;font-size:10px;letter-spacing:0}.card-meta .story-languages a{min-height:24px;padding:2px 6px}
+
+.story-languages a{white-space:nowrap}.translation-notice{margin:0 0 28px;padding:14px 18px;border:1px solid var(--line);border-radius:6px;background:#eff2e7}.prose .translation-notice p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}.prose .translation-notice a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}

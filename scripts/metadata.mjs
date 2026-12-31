@@ -13,6 +13,7 @@ export function renderMetadata({lang,path,title,description,ogImage,seo:entry,da
   let html=`<title>${esc(headline)}</title><meta name="description" content="${esc(summary)}"><meta name="robots" content="${data.seo.indexing&&!noindex?'index,follow':'noindex,follow'}"><meta property="og:title" content="${esc(headline)}"><meta property="og:description" content="${esc(summary)}"><meta property="og:site_name" content="${esc(data.site.brand)}"><meta property="og:locale" content="${languageLocale(lang)}"><meta property="og:type" content="${ogType||(entry?'article':'website')}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(headline)}"><meta name="twitter:description" content="${esc(summary)}">`;
   if(origin){
     html+=`<link rel="canonical" href="${esc(location)}">${availableLanguages.map(other=>`<link rel="alternate" hreflang="${other}" href="${esc(origin+base+languagePath(other,path))}">`).join('')}<meta property="og:url" content="${esc(location)}">`;
+    if(availableLanguages.length>1&&availableLanguages.includes('en'))html+=`<link rel="alternate" hreflang="x-default" href="${esc(origin+base+languagePath('en',path))}">`;
     if(picture)html+=`<meta property="og:image" content="${esc(absolute(picture))}"><meta name="twitter:image" content="${esc(absolute(picture))}">`;
   }
   return html+verificationTag(data);

@@ -67,5 +67,39 @@
         "description": "From near Cabopino to Fuengirola along promenades, boardwalks and coastal paths. Plan your return after this one-way run."
       }
     ]
-  }
+  },
+  "translations": [
+    {
+      "title": "Fuengirola: junto a la costa",
+      "excerpt": "Una salida de 15 km, casi llana, desde las cercanías de Cabopino hasta Fuengirola, con paisajes costeros cambiantes, el amanecer sobre el Mediterráneo y un dulce al terminar.",
+      "seoTitle": "Correr de Cabopino a Fuengirola: 15 km por la costa | Runograph",
+      "seoDescription": "La ruta costera de 15 km de Maarja desde cerca de Cabopino a Fuengirola: paseos llanos, amanecer, mapa, GPX y grupos de running.",
+      "imageAlt": "Amanecer sobre el Mediterráneo junto a la pasarela costera hacia Fuengirola",
+      "imageCaption": "El camino costero, con el Mediterráneo al lado.",
+      "practicalSummary": {
+        "goodFor": "Una carrera constante junto al mar, vistas del amanecer y un descanso de las cuestas.",
+        "terrain": "15 km en un solo sentido; paseos marítimos, pasarelas y caminos costeros mayormente llanos.",
+        "keepInMind": "En verano sal temprano, comparte el camino con quienes pasean y planifica la vuelta desde Fuengirola."
+      },
+      "routeChoices": [
+        {
+          "layerId": "personal",
+          "title": "Ruta costera hasta Fuengirola",
+          "description": "Desde cerca de Cabopino hasta Fuengirola por paseos, pasarelas y caminos costeros. Planifica cómo volver tras este recorrido de ida."
+        }
+      ],
+      "ratingNotes": [
+        "La mayor parte sigue caminos costeros y paseos pensados para peatones, lejos de carreteras concurridas. Orientarse es sencillo, sin apenas preocuparse por el tráfico o perderse.",
+        "Preciosas vistas del Mediterráneo, especialmente al amanecer. El paisaje alterna playas, caminos elevados y los cafés y casas de La Cala de Mijas.",
+        "Mayormente llano y uniforme, con largos paseos marítimos y caminos costeros. Cómodo para mantener el ritmo sin las cuestas habituales del sur de Europa.",
+        "Una salida preciosa y agradable, con paisaje cambiante, amanecer y numerosas fuentes. Una buena combinación de correr sin complicaciones y descubrir un lugar nuevo."
+      ],
+      "editorialNote": "Runograph encontró estos grupos para una futura visita. Maarja no los ha probado; confirma directamente las próximas salidas y las condiciones para visitantes.\n\n### [La Costa Running Club](https://lacostarunningclub.com/)\n\nSalidas sociales por la costa de Fuengirola y La Cala de Mijas, con puntos de encuentro variables. Mira el Instagram o WhatsApp del club para la próxima salida.\n\n### [CP Mijas Atletismo](https://cpmijas.es/atletismo/)\n\nEntrenamientos dirigidos en la pista del Hipódromo Costa del Sol y un grupo en Mijas Pueblo. Contacta con el club para participar como visitante.\n\n### [Mijas Hash House Harriers](https://mijash3.squarespace.com/)\n\nGrupo social que recibe caminantes y corredores para rutas los domingos por Mijas. Cambian los recorridos y los puntos de encuentro; confirma la próxima salida con la organización.",
+      "body": "Si no te entusiasman las cuestas del sur de Europa, ¡esta puede ser tu ruta ideal para correr!\n\n## Sigue la costa\n\nEmpecé mi salida de 15 km cerca de Cabopino, entre Marbella y Fuengirola, al amanecer, y seguí la costa hasta Fuengirola. La ruta es casi llana, con un largo paseo marítimo que hace que correr resulte fácil y agradable. Sin preocuparte por coches ni tráfico: solo el mar y las bonitas vistas del camino.\n\nLo mejor es que resulta casi imposible perderse. Basta con seguir la costa y continuar corriendo. No tienes que mirar el mapa continuamente ni preguntarte dónde girar. Puedes desconectar, disfrutar del paisaje y concentrarte en la carrera.\n\n![Las pasarelas y los caminos costeros hacen que el paisaje vaya cambiando.](/assets/uploads/fuengirola/coastal-paths.jpg \"Las pasarelas y los caminos costeros hacen que el paisaje vaya cambiando.\")\n\nAunque sigue la costa durante 15 km, la ruta no se hace aburrida. El paisaje cambia constantemente. A veces corres justo al lado de la playa y en otros tramos subes un poco sobre la costa, con preciosas vistas del Mediterráneo. También atraviesas La Cala de Mijas, pasando por pequeños cafés, casas y calles que aportan un ambiente completamente distinto. Siempre hay algo nuevo que mirar, y así los kilómetros pasan volando.\n\n## Amanecer y vistas al mar\n\nUna de mis cosas favoritas de esta salida fue ver amanecer. Si vas hacia Fuengirola temprano, disfrutas de cómo sale el sol mientras corres. Especialmente en verano merece mucho la pena salir pronto, tanto por las vistas como por las temperaturas más frescas.\n\n![Madrugar tiene su recompensa.](/assets/uploads/fuengirola/sunrise.jpg \"Madrugar tiene su recompensa.\")\n\nOtra cosa que agradecí mucho fue la cantidad de fuentes de agua potable de la ruta. Poder parar a beber o refrescarte sin llevar tu propia agua marca una gran diferencia, sobre todo cuando hace calor.\n\n## Llegada a Fuengirola\n\nEl último tramo cruza un puente y entra en Fuengirola, donde la costa tranquila de la mañana se transforma en una ciudad más animada. Y, sinceramente, ¿qué mejor manera de terminar 15 km que con un dulce recién hecho y una bebida junto al mar?\n\n![El puente y el tramo final de acceso a Fuengirola.](/assets/uploads/fuengirola/fuengirola-finish.jpg \"El puente y el tramo final de acceso a Fuengirola.\")\n\n## Correr en compañía\n\nTodavía no he encontrado un club local activo en la zona, ¡pero me encantaría descubrir uno para la próxima visita!",
+      "language": "es",
+      "status": "published",
+      "translationNotice": true,
+      "translatedAt": "2026-12-31"
+    }
+  ]
 }

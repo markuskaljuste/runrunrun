@@ -45,9 +45,11 @@ for(const lang of storyLanguages){const group=fields.find(f=>f.name===lang);asse
 const data=readContent(),base=(process.env.BASE_PATH??'').replace(/\/$/,'');
 // Delivery attributes may change without editing the author's saved body.
 const withoutImageDelivery=html=>html.replace(/<picture class="responsive-picture">|<source\b[^>]*>|<\/picture>/g,'').replace(/<img\b[^>]*>/g,tag=>tag.replace(/ class="story-photo-portrait"/g,'').replace(/\s(?:srcset|sizes|data-gallery-src|decoding|width|height)="[^"]*"/g,''));
+// A translated story can link to another published translation of the same story.
+const savedBodyMarkup=html=>withoutImageDelivery(html).replace(/href="([^"\s]*?)\/(?:[a-z]{2,3}\/)?journal\//g,'href="$1/journal/');
 for(const record of data.posts.filter(p=>p.status==='published'))for(const lang of publishedStoryLanguages(record)){
  const page=readFileSync(resolve(root,'dist',lang==='en'?'':lang,'journal',record.slug,'index.html'),'utf8');
- if(storyHasTranslation(record,lang))assert(withoutImageDelivery(page).includes(withoutImageDelivery(markdown(translationFields(record,lang).body,base))),'A story must render its own saved body.');
+ if(storyHasTranslation(record,lang))assert(savedBodyMarkup(page).includes(savedBodyMarkup(markdown(translationFields(record,lang).body,base))),'A story must render its own saved body: '+record.slug+' / '+lang);
  else{assert(page.includes('translation-notice'));assert(page.includes('content="noindex,follow"'));assert(page.includes(`href="${base+storyPath(record,lang)}"`));assert(!page.includes('<div class="article-layout section">'));}
  for(const country of record.countries){const listing=readFileSync(resolve(root,'dist','countries',country,'index.html'),'utf8');assert(listing.includes(`href="${base+storyPath(record,lang)}"`));}
  const sitemap=resolve(root,'dist/sitemap.xml');if(existsSync(sitemap))assert.equal(readFileSync(sitemap,'utf8').includes(languagePath(lang,'journal/'+record.slug+'/')),storyHasTranslation(record,lang));
