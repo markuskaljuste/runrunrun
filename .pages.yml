@@ -554,7 +554,7 @@
           "label": "Add translations / Lisa tõlge",
           "type": "object",
           "list": {
-            "max": 25,
+            "max": 26,
             "collapsible": {
               "collapsed": true,
               "summary": "{language} · {status}"
@@ -596,6 +596,10 @@
                   {
                     "value": "et",
                     "label": "Estonian"
+                  },
+                  {
+                    "value": "fi",
+                    "label": "Finnish"
                   },
                   {
                     "value": "lv",
@@ -815,7 +819,7 @@
               "label": "Show the small translation note",
               "type": "boolean",
               "default": false,
-              "description": "Invites local readers to send corrections. Available for Spanish, Italian, French, Greek, Czech, Serbian, Malay and Indonesian."
+              "description": "Invites readers to send translation corrections. Available for Finnish, Spanish, Italian, French, Greek, Czech, Serbian, Malay and Indonesian."
             },
             {
               "name": "translatedAt",

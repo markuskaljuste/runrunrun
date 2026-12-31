@@ -62,5 +62,44 @@
         "description": "A longer, mostly flat outing linking Pärnu with Paikuse. Long paved paths make it suitable for a steady long run."
       }
     ]
-  }
+  },
+  "translations": [
+    {
+      "title": "Pärnu: jokirantoja ja sunnuntailenkkejä",
+      "excerpt": "Jokivarren reittejä, rannan puistoja ja sunnuntailenkki Pärnu Sörkin kanssa Viron kesäpääkaupungissa.",
+      "seoTitle": "Juoksu Pärnussa: jokirantojen reitit, GPX ja Pärnu Sörk | Runograph",
+      "seoDescription": "Pärnun juoksureitit: 25 km:n lenkki Paikusen kautta, Kahe Sillan 10 km:n kisareitti, kartat ja GPX, rantapuistot sekä Pärnu Sörkin sunnuntailenkit.",
+      "imageAlt": "Sileä päällystetty puistotie kaartuu lehtipuiden ja vihreiden nurmialueiden välissä Pärnussa",
+      "imageCaption": "Pärnun ranta-alueen vehreät puistoreitit tekevät juoksemisesta entistä mukavampaa.",
+      "socialImage": "/assets/uploads/parnu/park-path.webp",
+      "practicalSummary": {
+        "goodFor": "Rauhalliset lenkit, pidemmät juoksut ja intervallit. Tilaa tasaisen rytmin löytämiseen on runsaasti.",
+        "terrain": "Tasaisia jokivarren väyliä ja pyöräteitä, rantapuistoja sekä pitkiä suoria sileällä päällysteellä.",
+        "keepInMind": "Avoimella jokirannalla voi tuulla. Puustoinen osuus tarjoaa suojaa; kunnon mäkitreeniä varten kannattaa suunnata Jõulumäelle."
+      },
+      "routeChoices": [
+        {
+          "layerId": "three-bridges",
+          "title": "Kahe Silla -juoksun reitti",
+          "description": "Jokivarren väyliä ja kolme siltaa. Rocca Sörkin Kristjan jakoi tämän GPX-tiedoston nykyisestä Kahe Silla -kilpailureitistä."
+        },
+        {
+          "layerId": "paikuse-loop",
+          "title": "Pidempi lenkki Paikusen kautta",
+          "description": "Pidempi, enimmäkseen tasainen lenkki Pärnun ja Paikusen välillä. Pitkät päällystetyt väylät sopivat tasaiseen pitkään juoksuun."
+        }
+      ],
+      "ratingNotes": [
+        "Pärnu on tuntunut minusta hyvin turvalliselta ja rauhalliselta. Hyvillä väylillä on mukava tehdä tavalliset lenkit.",
+        "Jokimaisemat, merenranta ja vehreät puistot muodostavat miellyttävän ympäristön lenkeille.",
+        "Pitkillä, sileillä päällystetyillä väylillä on helppo pitää tasaista rytmiä.",
+        "Mukavia tasaisia kilometrejä, mahdollisuuksia pidempiin lenkkeihin ja lämminhenkinen sunnuntain juoksuporukka."
+      ],
+      "body": "Pärnu on Viron kesäpääkaupunki, mutta olen todennut sen erittäin helpoksi juoksupaikaksi myös kesän ulkopuolella. Tunnelma on rauhallinen, väylät ovat hyviä ja toisiinsa liittyviä reittejä riittää kunnon pitkään lenkkiin.\n\nVaikka kesä tuo kaupunkiin enemmän ihmisiä ja matkailijoita, juokseminen ei ole koskaan tuntunut minusta erityisen hankalalta. Rantapromenadi, jokivarren väylät ja pitkät pyörätiet tarjoavat paljon vaihtoehtoja. Vanhakaupunki on niin pieni, että sen läpi on yleensä helppo juosta.\n\n## Promenadi, puistot ja pidemmät reitit\n\nRantapromenadi on luonteva paikka aloittaa, ja sen lähellä on myös kauniita puistoja. Vehreät, varjoisat osuudet tekevät Pärnusta mukavan paikan rauhalliselle lenkille. Merenrantaan voi yhdistää puistoteitä ja jatkaa sitten kohti jokea sen sijaan, että toistaisi samaa lyhyttä pätkää.\n\n![Kollaasi Pärnun leveästä päällystetystä kadusta, uuden sillan jalankulkuväylästä ja rannikon pitkospuureitistä](/assets/uploads/parnu/paths-bridges-boardwalk.webp \"Pärnun juoksuvaihtoehtoihin kuuluu pitkiä päällystettyjä väyliä, joen ylityksiä ja rannikon pitkospuureitti.\")\n\nSamat väylät sopivat erittäin hyvin myös intervalleihin: tilaa riittää, eikä pitkistä suorista ole pulaa.\n\nPidemmällä lenkillä pyörätieverkosto tekee kilometrien lisäämisestä helppoa. Jakamani pidempi reitti on noin **25 km**, ja se kulkee myös **Paikusen** kautta. Se on hyvä vaihtoehto, kun kevyt promenadilenkki on jotenkin muuttunut pitkän lenkin päiväksi.\n\n## Kahdesta sillasta kolmeen\n\nPärnun tunnetuin juoksutapahtuma on [Jüri Jaansoni Kahe Silla jooks](https://www.2silda.ee/juri-jaansoni-kahe-silla-jooks/), eli Kahden sillan juoksu. Nimi on edelleen sama, vaikka nykyinen reitti ylittää kolme siltaa. Mukana on myös uudempi **Rääman silta**, joka yhdistää Raba- ja Lai-kadut. Nimi on pysynyt siltarakentajia hieman hitaammin ajan tasalla.\n\n**10 km:n kilpailu** kulkee asfalttiväyliä pitkin Pärnujoen rannoilla. Jos valitsisin kympin kilpailua ennätysyritykseen hyvissä olosuhteissa, tämä olisi ehdottomasti listallani. Pärnu on yleisesti tasainen, vaikka siltojen nousut tuovatkin hieman korkeuseroja ja tuuli voi lisätä vastusta.\n\nJuoksin tapahtumassa vuosia sitten, eikä minulla ole siitä kisasta GPX-tiedostoa. Rocca Sörkin Kristjan jakoi ystävällisesti nykyisen reitin GPX:n.\n\nKisapäivän tunnelmaa voi katsoa järjestäjän [vuoden 2026 lähtö- ja maalikuvista, jotka on ottanut Elise Saarna](https://www.2silda.ee/galerii/juri-jaansoni-kahe-silla-jooks/2026-galerii/). Seuraavan tapahtuman ja ajantasaiset reittitiedot löydät [virallisilta tapahtumasivuilta](https://www.2silda.ee/juri-jaansoni-kahe-silla-jooks/).\n\n## Tuulesta vähän apua\n\nJokivarressa kiinnitän huomiota juoksusuuntaan. Kun tuuli tulee mereltä, tykkään lähteä rannan suunnasta kohti Main aluetta myötätuulessa.\n\nKauimmaisen sillan ylityksen jälkeen paluuosuus kulkee puiden alla, missä on enemmän suojaa. Siellä on pieni nousukin, vaikka Pärnun käsitys mäestä on onneksi varsin maltillinen.\n\nTämä toimii minulle sopivana tuulisena päivänä. Tarkistaisin kuitenkin tuulen ennen lähtöä enkä olettaisi, että sama suunta olisi aina eduksi.\n\n## Sunnuntaiaamut Pärnu Sörkin kanssa\n\n[Pärnu Sörkissä](https://www.instagram.com/parnusork/) on todella mukava tunnelma. Porukka kokoontuu **joka sunnuntai kello 10.00 Kohvilan edessä, osoitteessa Lai 10**, rauhalliselle lenkille kaupungin läpi.\n\nPääryhmä juoksee yleensä noin **6 km suunnilleen 6:30 min/km -vauhdilla**. Lisäksi on rauhallisempi ryhmä nimeltä **Tigude Mäss**, eli suunnilleen ”etanoiden kapina”: noin **5 km noin 7:30 min/km -vauhdilla**. Siinäpä vahva nimi porukalle, jolla ei ole erityistä kiirettä.\n\n![Kolme kuvaa Pärnu Sörkin juoksijoista kokoontumassa ja lähdössä lenkille](/assets/uploads/parnu/parnu-sork.webp \"Sunnuntaiaamuja Pärnu Sörkin kanssa: rauhallinen lenkki, mukavaa seuraa ja mahdollisuus nähdä enemmän kaupunkia.\")\n\nUlkomailta saapuvalle tämä on hyvä tapa tavata paikallisia juoksijoita, löytää uusia paikkoja ja saada seuraa lenkille. Mukaan ei tarvitse tulla kaverin kanssa, ja lenkit ovat maksuttomia ilman ennakkoilmoittautumista.\n\nTarkista ennen osallistumista viimeisimmät tiedot ja mahdolliset muutokset heidän [Instagramistaan](https://www.instagram.com/parnusork/) tai [Strava-klubistaan](https://strava.app.link/lbbd2XFWN8b). Reitti voi vaihdella, ja vauhti mukautuu paikalle tulevien mukaan.\n\n## Jos kaipaat mäkiä, suuntaa Jõulumäelle\n\nJos haluaisin kunnon mäki- tai polkutreenin, ajaisin hieman Pärnun ulkopuolelle [Jõulumäelle](https://joulumae.ee/). Puiden keskellä on paljon enemmän maaston vaihtelua.\n\nSe on myös hyvä paikka hiihtää talvella. Hiihtokaudella tarkistaisin, mitkä reitit ovat juoksijoiden käytettävissä, ja pysyisin poissa hoidetuista laduista. Samat reitit ovat huomattavasti hankalampia juosta silloin, kun ne ovat hiihtäjien käytössä.\n\nTavallisista kaupunkilenkeistä Pärnu tekee helppoja: hyvät alustat, tasaiset reitit, vettä lähellä ja puistoja yhdistämässä kaikkea. Kun mukaan lisää ystävällisen sunnuntaiporukan, juoksuviikonloppuun löytyy paljon tekemistä myös kesäkauden ulkopuolella.",
+      "language": "fi",
+      "status": "published",
+      "translationNotice": true,
+      "translatedAt": "2026-12-31"
+    }
+  ]
 }

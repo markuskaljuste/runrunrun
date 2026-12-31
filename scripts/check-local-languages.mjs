@@ -55,4 +55,5 @@ for(const post of data.posts.filter(post=>post.status==='published')){
  }
 }
 assert.equal(languageFlag('en'),'🇬🇧');assert.equal(languageFlag('et'),'🇪🇪');
+assert.equal(languageFlag('fi'),'🇫🇮');assert.equal(languageLocale('fi'),'fi_FI');
 console.log(`Passed local-language checks: ${translated} full translations, flagged listing/story links, reciprocal language URLs, self canonicals, sitemap, localized metadata/notes, shared routes and original authors.`);

@@ -64,5 +64,44 @@
         "description": "The longer Rännak ja Rüübe route through rolling terrain. I completed this one as a hike; runners can use the mapped route to plan a longer outing."
       }
     ]
-  }
+  },
+  "translations": [
+    {
+      "title": "Otepää: polkuja ja kumpuilevaa maastoa",
+      "excerpt": "Juoksu Pühajärven ympäri, pidempi vaellus Vidriken maisemissa ja paljon mäkiä: kaksi reittiä Viron talvipääkaupungin tutkimiseen ilman lunta.",
+      "seoTitle": "Juoksu Otepäässä: Pühajärven ja Vidriken reitit, GPX | Runograph",
+      "seoDescription": "Otepään juoksureitit: 10,6 km Pühajärven ympäri ja 18,8 km:n Vidrike-vaellus, kartat, GPX, korkeusprofiilit ja vinkit mäkiseen maastoon.",
+      "imageAlt": "Rännak ja Rüübe -kollaasi: OLED TUBLI! -kyltti, avoin maaseutureitti ja kohti metsää käveleviä retkeilijöitä",
+      "imageCaption": "Rännak ja Rüübe: kumpuilevaa maaseutua, avoimia reittejä ja hieman kannustusta matkan varrella.",
+      "socialImage": "/assets/uploads/otepaa-puhajarv-vidrike/rannak-ja-ruube-collage.webp",
+      "practicalSummary": {
+        "goodFor": "Mäkiharjoittelu kumpuilevassa maastossa, järven kierto ja pidemmät lenkit vaihtelevilla alustoilla.",
+        "terrain": "Metsäpolkuja, sorateitä ja asfalttia sekä toistuvia lyhyitä nousuja ja laskuja.",
+        "keepInMind": "Pitkiä tasaisia osuuksia joutuu hieman etsimään. Vidriken pidemmän reitin kuljin vaelluksena, en juosten."
+      },
+      "routeChoices": [
+        {
+          "layerId": "puhajarve-lake-run",
+          "title": "Pühajärven kierto",
+          "description": "Järven ympäri kulkeva lenkki vaihtelevalla alustalla, metsäpolkuja sekä toistuvia lyhyitä nousuja ja laskuja."
+        },
+        {
+          "layerId": "vidrike-rannak-ja-ruube",
+          "title": "Vidriken vaellus / juoksuvaihtoehto",
+          "description": "Pidempi Rännak ja Rüübe -reitti kumpuilevassa maastossa. Kuljin sen vaelluksena; juoksijat voivat suunnitella kartan avulla pidemmän lenkin."
+        }
+      ],
+      "ratingNotes": [
+        "Polut ja rauhallisempi maaseutu antavat tilaa, mutta tieosuudet, ylitykset ja epätasainen maasto vaativat silti huomiota.",
+        "Järvet, metsät ja kumpuilevat mäet muodostavat hienon ympäristön vaihtelevalle lenkille.",
+        "Metsäpolkujen, soran ja asfaltin yhdistelmä sopii monipuoliseen harjoitteluun paremmin kuin tasaisen maantievauhdin pitämiseen.",
+        "Miellyttävä järvijuoksu ja vaihteleva Vidriken vaellus olivat hyvä yhdistelmä alueen tutkimiseen omin jaloin."
+      ],
+      "body": "Jos kasvaa Otepään seudulla ja pitää urheilusta, hiihto tai jokin muu talvilaji tulee helposti osaksi elämää. Otepää on [Viron talvipääkaupunki](https://visitestonia.com/en/where-to-go/otepaa-a-winter-capital-for-all-seasons), mutta samat kumpuilevat mäet tekevät siitä erittäin hyvän harjoittelupaikan myös lumen sulettua.\n\nJuoksijalle se tarkoittaa paljon nousuja ja laskuja, järviä, metsää ja rauhallisempaa maaseutua. Pitkän tasaisen osuuden löytäminen vaatii hieman enemmän vaivaa. Loivempiakin pätkiä on, mutta tänne tulisin sillä ajatuksella, että maasto vaihtelee jatkuvasti.\n\n![Kumpuileva asfalttitie kaartuu vihreiden mäkien ja puiden välissä Mähassa Otepään lähellä](/assets/uploads/otepaa-puhajarv-vidrike/maha-asphalt-road.jpg \"Asfalttitie Mähassa Otepään lähellä. Kuva havainnollistaa seudun maisemia, ei tiettyä kohtaa GPX-reitilläni. Kuva: [Toomas Tsamoot](https://commons.wikimedia.org/wiki/File:M%C3%A4ha_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).\")\n\n## Pühajärv: kierros järven ympäri\n\nYksi jakamistani reiteistä on Pühajärven ympärijuoksusta. Lähtö on Pühajärve Spa -hotellin vieressä. Lenkki on erittäin miellyttävä, ja nousuja sekä laskuja on sopivasti pitämässä sen kiinnostavana. Kyse ei siis ole kymmenestä kilometristä täsmälleen samalla rytmillä.\n\n[Järjestäjä ilmoittaa kilpailun pituudeksi 10,7 km](https://stamina.ee/et/tondiraba/info-ja-juhend?action=guide_by_id&competition_id=298&guide_id=172). Nousua on noin 110 m oman GPX-tiedostoni perusteella. Alkuosuus on kumpuilevampi, ja suuri osa loppureitistä kulkee alempana ja loivemmassa maastossa, vaikka profiilissa on edelleen pienempiä nousuja.\n\nTämä on järvijuoksun kilpailureitti. Kaikki Pühajärven ympäri kulkevat polut eivät seuraa täsmälleen samaa linjaa. Lähistöllä on muitakin kävelyvaihtoehtoja, kuten Murrumetsän polut.\n\n![Pühajärven 10,6 km:n kierroksen korkeusprofiili](/assets/uploads/otepaa-puhajarv-vidrike/puhajarve-lake-run-profile.svg \"Koko kierros 10,6 km ja noin 110 m nousua. Pieniä korkeuden heilahteluja on tasoitettu.\")\n\n## Rännak ja Rüübe: vaellus, jonka juoksisin\n\nToinen reitti on vaellukselta, jonka tein [Rännak ja Rüübe -tapahtumassa (nimi tarkoittaa suunnilleen ”Vaellus ja huikka”, ja kyllä, vaelluksen jokaisella pysähdyksellä voi juoda viiniä)](https://www.instagram.com/p/DXW5dvQl_C6/). Tapahtuman järjesti Vidrike Külamajan taustalla oleva perhe. Otan reitin mukaan, koska se vaikutti myös todella hyvältä juoksuvaihtoehdolta: polkuja, sorateitä ja asfalttia, mäkiä, laskuja ja paikoin hienoja maisemia.\n\nKuljin tämän kävellen, joten en esittele sitä juostuna harjoituslenkkinä. Tallentamani reitti on 18,8 km pitkä, ja nousua kertyy noin 200 m. Pysähdyspaikkoja olivat muun muassa Sokka, Toidupada, Vidrike Külamaja, Klaasivabrik Vidrike ja [Murimäen viinitila](https://murimaevein.ee/).\n\nMaasto kumpuilee lähes koko matkan. Kaksi selvempää nousuosuutta alkavat noin 10 km:n ja 15 km:n kohdilla olevien matalampien kohtien jälkeen. Jälkimmäinen nousu jatkuu suunnilleen 17 km:iin asti. Välissä on helpompia osuuksia, mutta tämä on ennemmin vaihteleva maaseutulenkki kuin paikka keskeytyksettömille tasamaan intervalleille.\n\n![Rännak ja Rüübe -vaelluksen 18,8 km:n kierroksen korkeusprofiili](/assets/uploads/otepaa-puhajarv-vidrike/vidrike-rannak-ja-ruube-profile.svg \"Koko vaelluskierros 18,8 km ja noin 200 m nousua tasoitettujen GPX-korkeustietojen perusteella.\")\n\nPolkujuoksusta pitävälle tämä olisi näistä kahdesta ensimmäinen vaihtoehto, johon tutustuisin. Käyttäisin alla olevaa reittiä oman lenkin suunnitteluun ja muistaisin samalla, etteivät tapahtuman ruokapisteet ja muut järjestelyt automaattisesti ole käytössä toisena päivänä.\n\n## Vidrike: italialaista ruokaa ja järvimaisemia\n\n[Vidrike Külamaja](https://www.kylamaja.ee/) ansaitsee maininnan muutenkin kuin vaelluksen yhteydessä. Ravintola on tullut tunnetuksi italialaisesta ruoastaan, ja sijainti järven rannalla on erittäin hyvä syy jäädä tänne hetkeksi ympäröivään maaseutuun tutustumisen jälkeen.\n\n![Järven rannalla paistuvia pannukakkuja ja Rännak ja Rüübe -tapahtuman kartta](/assets/uploads/otepaa-puhajarv-vidrike/vidrike-pancakes-and-event-map.webp \"Vidriken perhe paistoi tuona aamuna myös herkullisia pannukakkuja hienossa järvimaisemassa.\")\n\n## Tehvandi: talviurheilun mäet ilman lunta\n\nToinen tutustumisen arvoinen vaihtoehto Otepäässä on [Tehvandin 5 km:n juoksu- ja sauvakävelyreitti](https://visitestonia.com/en/tehvandi-running-and-nordic-walking-trail). Merkityllä reitillä on vaativia nousuja ja laskuja, ja osa alustasta on sahanpurua. Ole tarkkana rullahiihtoratojen ylityksissä. Reitti on erillinen alla olevista kahdesta GPX-reitistäni.\n\n![Tehvandin stadion, sininen juoksurata ja metsäiset mäet taustalla](/assets/uploads/otepaa-puhajarv-vidrike/tehvandi-stadium.jpg \"Tehvandin stadion toukokuussa 2013 ja sen takana kohoavat mäet. Kuva: [Santeri Viinamäki](https://commons.wikimedia.org/wiki/File:Tehvandi_suusastaadion_May_2013.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).\")\n\nTehvandi on myös Otepään ampumahiihtokeskus: siellä järjestettiin maailmancupin osakilpailu vuonna 2026, ja se valmistautuu [vuoden 2027 ampumahiihdon MM-kisoihin](https://www.biathlonotepaa.com/en). Hiihtäjiä koettelevat mäet ovat iso osa paikan viehätystä myös talven ulkopuolella. Jos etsit tietoa juoksutapahtumista ja kilpailuista eri puolilla Viroa, myös Otepäässä, [Marathon100](https://marathon100.com/) on luultavasti paras paikka aloittaa.\n\nMinua Otepään seudussa viehättää monipuolisuus. Järven kierto, pidempi lenkki vaihtelevalla alustalla ja paljon mäkiä harjoitteluun: täällä on paljon juoksijalle, joka pitää maaston vaihtelusta. Valitsisin vain alkuun lyhyemmän vaihtoehdon, jos mäkijuoksu olisi minulle vielä uutta.",
+      "language": "fi",
+      "status": "published",
+      "translationNotice": true,
+      "translatedAt": "2026-12-31"
+    }
+  ]
 }
